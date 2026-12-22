@@ -1,46 +1,96 @@
-# wingbeat-temperature-shift
+# Temperature shift in insect wingbeat classification
 
-Does a temperature correction keep insect wingbeat classifiers accurate when the temperature changes?
+**Does a temperature correction keep an insect wingbeat classifier accurate when the temperature changes?**
 
-Optical insect sensors identify species from wingbeat frequency, and wingbeat frequency rises with air temperature. This project measures how much accuracy a classifier loses when the temperature moves away from its training conditions, and how much of that loss a physical frequency correction recovers.
+Optical insect sensors identify species from wingbeat frequency, and wingbeat frequency rises with air temperature. This study measures, on public data, how much accuracy a classifier loses when the temperature moves away from its training conditions, and how much of that loss a physical frequency correction recovers. Each test was fixed in writing before it was run, run once, and then audited.
 
-## Status
+## Findings
 
-- **21 December 2026:** analysis plan fixed and committed here before any classifier was trained. See [ANALYSIS_PLAN.md](ANALYSIS_PLAN.md).
-- The plan is not filed with a registry. This repository's history is the record of what was decided and when.
-- **21 December 2026:** arm 2 run once, with its script committed before the run. A classifier moved across 25 °C loses 25 points of balanced accuracy; one common temperature slope recovers 20 of them; by the rule fixed in the plan, species-specific slopes do not beat the common slope. See [arm2/RESULTS.md](arm2/RESULTS.md).
-- **21 December 2026:** arm 1 code frozen after development on two development streams. See [arm1/NOTES.md](arm1/NOTES.md), [dev/STAGE2.md](dev/STAGE2.md) and [CHANGES.md](CHANGES.md). The frozen commit is recorded in [arm1/FROZEN.md](arm1/FROZEN.md).
-- **21 December 2026:** arm 1 confirmatory run, once, at the frozen commit. The cost of a temperature change is confirmed on all four streams (H1). The label-free class-specific correction is not confirmed (H2: two of four streams), nor change tracking (H3: both documented changes flagged, plus three others where two were allowed), nor parity with a learner that sees every label (H4: none of four). See [arm1/RESULTS.md](arm1/RESULTS.md).
-- **21 December 2026:** exploratory analyses from the plan, and two figures. The label-free temperature state does follow the public temperature levels (correlation 0.62 to 0.89 in five of six streams), but its largest moves mark blocks of a single class. See [exploratory/EXPLORATORY.md](exploratory/EXPLORATORY.md).
-- **21 December 2026:** audit of both arms. No test label or test reading leaks into any score. One procedure was defective: the species-specific rule of arm 2. With a likelihood-based classifier, species-specific slopes beat the common slope by 0.20 on the same data; this is exploratory. See [AUDIT.md](AUDIT.md).
-- **21 December 2026:** the Hungarian recordings, a test on data no analysis had touched, with plan and scripts committed before any audio was decoded. Every reading of "does a correction help" and of "do species-specific slopes beat a common slope" is inconclusive, and "the species' slopes differ" is not supported. The recordings are too few and too scattered to test species-specific correction, so the audit's finding stays exploratory. Pooled, frequency rises by about 2% per °C, in line with the published general equation. See [hungarian/RESULTS.md](hungarian/RESULTS.md).
-- **21 December 2026:** second audit, of the Hungarian test and of the matched control of arm 1. No leakage and no change to any verdict. It found two flaws in the design of the Hungarian test (intervals biased low in one design, a bias against correction in the other) and confirmed its frequency estimate against a second estimator. See [AUDIT_2.md](AUDIT_2.md).
-- **21 December 2026:** this repository was assembled from an earlier private one. Commit author fields and tool-specific text in the notebooks changed; plans, scripts, results, commit messages and dates did not. Commit hashes therefore differ from those cited in the documents. [CHANGES.md](CHANGES.md) lists each with its present hash and says what the dates mean.
+1. **A temperature change costs accuracy.** A classifier lost 7 to 25 points of balanced accuracy on four benchmark streams, and 25 points when it was moved across 25 °C.
+2. **With a thermometer, a simple correction recovers most of the loss.** One fitted slope recovers 20 of the 25 points. A published equation with nothing fitted recovers 15.
+3. **Without a thermometer, the correction built here recovers little.** It estimates the temperature shift from unlabelled readings. It beat no correction on three of four streams, and it met none of the three targets set for it in advance.
+4. **Whether each species needs its own slope is open.** The planned test said no, but an audit found its rule defective. A re-analysis after the fact says yes, by 20 points. A test on fresh recordings could not decide.
 
-## Two arms
+![Balanced accuracy with and without a temperature correction](figures/fig1_cost_and_recovery.png)
 
-1. **Without a thermometer.** On the INSECTS stream benchmark (Souza et al. 2020), where temperature is withheld, estimate the frequency shift from unlabelled readings and undo it.
-2. **With a thermometer.** On the WBFInsects file (dos Reis et al. 2018), which has a temperature for every reading, correct each reading with a species-specific slope.
+Balanced accuracy with 95% intervals. **a**, with a thermometer: a classifier trained below 25 °C and scored at 25 °C and above, with each correction. The control is held-out readings from below 25 °C, and the open diamond is the exploratory re-analysis. **b**, without a thermometer: four benchmark streams with no correction, with the two label-free corrections, and with a learner that is told every label. Dotted lines mark guessing.
+
+### Verdicts
+
+Every question and its pass mark were fixed before the data were analysed.
+
+| | Question | Data | Verdict | Number behind it |
+| --- | --- | --- | --- | --- |
+| H1 | Does a temperature change cost accuracy? | Four benchmark streams, no thermometer | **Supported**, 4 of 4 streams | Loss of 0.069 to 0.250 |
+| H2 | Does a label-free correction with one factor per class recover it? | Same | Not supported, 2 of 4 streams | −0.015 to +0.036 over a single common factor |
+| H3 | Does the estimated shift find the documented temperature changes, and little else? | One stream | Not supported | Both changes found, plus three other flags; two were allowed |
+| H4 | Does it come close to a learner that is told every label? | Four streams | Not supported, 0 of 4 streams | Behind by 0.108 to 0.411 |
+| H5 | Does a temperature change cost accuracy when the temperature is known? | 101,400 readings with temperature | **Supported** | Loss of 0.251 (0.233 to 0.270) |
+| H6 | Do species-specific slopes beat one common slope? | Same | Not supported; the rule was later found defective | −0.026 (−0.035 to −0.017) |
+| F1 | Does a correction help on fresh recordings? | 435 mosquitoes recorded in Hungary | Inconclusive | +0.038 (−0.123 to +0.124) |
+| F2 | Do species-specific slopes beat a common slope there? | Same | Inconclusive | +0.067 (−0.190 to +0.122) |
+| F3 | Do the species' slopes differ there? | Same | Not supported | p = 0.86 |
+
+Scores are balanced accuracy: the share identified correctly, averaged over classes, from 0 to 1. A point is 0.01. Brackets are 95% intervals. For F1 and F2 the number is from the design that trains below 25 °C and tests above; the second design was inconclusive as well.
+
+## What was tested
+
+| | Arm 1: no thermometer | Arm 2: with a thermometer | Fresh recordings |
+| --- | --- | --- | --- |
+| Data | INSECTS stream benchmark (Souza et al. 2020): optical-sensor readings of three mosquito species, both sexes. The temperature changes along each stream and is withheld. | WBFInsects (dos Reis et al. 2018): 101,400 readings of five species, each with a wingbeat frequency and an air temperature from 17.8 to 33.1 °C. | mosquiTUNER, Hungarian recordings: 4,405 microphone clips. 435 mosquitoes have a known sex and air temperature, from 20.5 to 31.5 °C. |
+| Setup | Train on the first tenth of a stream. Test on the rest. | Train below 25 °C. Test at 25 °C and above. | Train below 25 °C and test above. A second design uses all temperatures and holds out whole recording days. |
+| Correction | Estimate the frequency shift from unlabelled readings and undo it, with one factor for all classes or one per class. | Move each frequency to 25 °C with a published equation, with one fitted slope, or with one slope per species. | The same three corrections. |
+| Questions | H1 to H4 | H5 and H6 | F1 to F3 |
+
+## How the study was run
+
+1. **Plan first.** Hypotheses, data splits and pass marks were committed before any classifier was trained.
+2. **Development on separate data.** The method of arm 1 was built on two of the six benchmark streams. The other four were held back: only a fingerprint of each reading had been computed, to find readings shared between streams. The scripts of arm 2 and of the Hungarian test were checked only on made-up readings and frequencies.
+3. **Frozen code.** Each script was committed before it was run on its test data, and has not changed since.
+4. **One run.** Each test was run a single time and reported whichever way it came out.
+5. **Every change logged.** Each departure from the plan is listed in [CHANGES.md](CHANGES.md) with its date and reason.
+6. **Two audits.** They looked for leaked information and for unsound methods. They found no leakage, and they found faults in the study's own procedures, which are reported.
+
+## Where to find what
+
+All steps were made on 21 December 2026, in this order.
+
+| Step | Result | Write-up |
+| --- | --- | --- |
+| Analysis plan fixed, before any classifier was trained | | [ANALYSIS_PLAN.md](ANALYSIS_PLAN.md) |
+| Arm 2 run once, with its script committed before the run | A classifier moved across 25 °C loses 25 points. One common slope recovers 20 of them. By the plan's rule, species-specific slopes do not beat the common slope. | [arm2/RESULTS.md](arm2/RESULTS.md) |
+| Arm 1 code frozen, after development on two streams | | [arm1/NOTES.md](arm1/NOTES.md), [dev/STAGE2.md](dev/STAGE2.md), [arm1/FROZEN.md](arm1/FROZEN.md) |
+| Arm 1 confirmatory run, once, at the frozen commit | The cost of a temperature change is confirmed on all four streams (H1). H2, H3 and H4 are not confirmed. | [arm1/RESULTS.md](arm1/RESULTS.md) |
+| Exploratory analyses from the plan, and two figures | The label-free state follows the public temperature levels (correlation 0.62 to 0.89 in five of six streams), but its largest moves mark blocks of a single class. | [exploratory/EXPLORATORY.md](exploratory/EXPLORATORY.md) |
+| First audit, of both arms | No test label or test reading leaks into any score. The species-specific rule of arm 2 was defective. With a likelihood-based classifier, species-specific slopes beat the common slope by 0.20 on the same data; this is exploratory. | [AUDIT.md](AUDIT.md) |
+| Hungarian recordings, with plan and scripts committed before any audio was decoded | F1 and F2 are inconclusive in both designs, and F3 is not supported. The recordings are too few and too scattered to test species-specific correction. Pooled, frequency rises by about 2% per °C, in line with the published general equation. | [hungarian/PLAN.md](hungarian/PLAN.md), [hungarian/RESULTS.md](hungarian/RESULTS.md) |
+| Second audit, of the Hungarian test and of the matched control of arm 1 | No leakage and no change to any verdict. Two flaws in the design of the Hungarian test: intervals biased low in one design, a bias against correction in the other. The frequency estimate was confirmed against a second estimator. | [AUDIT_2.md](AUDIT_2.md) |
+
+The folders hold the scripts, tables and notebooks behind each write-up. The three figures are in `figures/`.
+
+## About the commit history
+
+The plan is not filed with a registry. The commit history is the record of what was decided and when, and any change made after the first commit of `ANALYSIS_PLAN.md` is logged in [CHANGES.md](CHANGES.md).
+
+This repository was assembled on 21 December 2026 from an earlier private one. Commit author fields and tool-specific text in the notebooks changed on the way; plans, scripts, results, commit messages and dates did not. Commit hashes therefore differ from those cited in the documents, and all commits were pushed here together. [CHANGES.md](CHANGES.md) lists each commit's cited and present hash and says what the dates mean.
 
 ## Data
 
 No raw data are stored in this repository. The one derived table is in `hungarian/results/`: the wingbeat frequencies estimated here from mosquiTUNER clips, beside the metadata columns of those clips (mosquiTUNER, CC BY 4.0). The plan lists every source, how it was obtained, and exactly what had been looked at before the plan was fixed.
 
-## Changes to the plan
-
-Any change made after the first commit of `ANALYSIS_PLAN.md` is logged in `CHANGES.md` with its date and reason.
-
 ## Running it again
 
 Versions used: Python 3.13.18, numpy 2.5.3, pandas 3.0.5, scikit-learn 1.9.1, scipy 1.18.1, river 0.26.1 (`requirements.txt`).
 
-```
+```bash
 pip install -r requirements.txt
 python arm2/run_arm2.py --data WBFInsects.csv --out out
 python arm1/run_arm1.py --stream gradual_balanced --data DATA --out out --frozen-commit 8e9b01691c7fe309eb821c5108915bcd14a60cd9
 ```
 
 `DATA` is a folder that holds the six INSECTS files below, named as shown: 33 feature columns and a class code, no header. They are the copies that the River library downloads for its `Insects` dataset. `WBFInsects.csv` is in the data folder of the repository named in the plan; its sha256 is `24dc3f12c69e9e3a8e206e2a361ae5937da7c3e4700579e4727a6b1ec3ef69ae`.
+
+The script writes the `--frozen-commit` value into every summary file. The value shown is the hash that the frozen commit had when the run was made; [CHANGES.md](CHANGES.md) gives its present hash.
 
 | File | Readings | sha256 |
 | --- | --- | --- |
@@ -55,9 +105,18 @@ The arm 1 script gives the same output files on a second run; the audit checked 
 
 The Hungarian test (`hungarian/`) needs the mosquiTUNER archive `Dataset.zip` (7,690,222,527 bytes, MD5 `ce1ee9517978aafe39b7228f57406f4f`) and its metadata table from the Zenodo record named in the plan:
 
-```
+```bash
 python hungarian/extract_f0.py --zip Dataset.zip --metadata metadata_mosquito_sound_dataset.csv --set hungarian --out clips.csv
 python hungarian/run_test.py --clips clips.csv --out out
 ```
 
 The frequencies this gave are stored in `hungarian/results/hungarian_clips.csv`, so the second command can be run without the archive.
+
+## Sources
+
+- Souza, dos Reis, Maletzke and Batista (2020), [Challenges in benchmarking stream learning algorithms with real-world data](https://arxiv.org/abs/2005.00113): the INSECTS streams.
+- dos Reis, Maletzke and Batista (2018), [Unsupervised context switch for classification tasks on data streams with recurrent concepts](https://doi.org/10.1145/3167132.3167189), and its [data files](https://github.com/denismr/Unsupervised-Context-Switch-For-Classification-Tasks/tree/master/data): the WBFInsects readings. Only the data files were used.
+- [mosquiTUNER on Zenodo](https://doi.org/10.5281/zenodo.24118590) (CC BY 4.0): the Hungarian recordings.
+- Saha, Genoud, Park and Thomas (2024), [Temperature dependency of insect's wingbeat frequencies](https://doi.org/10.3390/insects15050342): the general equation.
+
+The full list is at the end of [ANALYSIS_PLAN.md](ANALYSIS_PLAN.md).
