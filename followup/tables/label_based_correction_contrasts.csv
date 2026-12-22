@@ -1,0 +1,29 @@
+stream,contrast,difference,ci_low,ci_high
+incremental_abrupt_balanced,"class-specific, label-free state MINUS none",0.04250451430652846,0.02340152211859893,0.05973558577198721
+incremental_abrupt_balanced,"class-specific, state from labels MINUS none",0.06861970432078046,0.047788075245879524,0.08770037072807278
+incremental_abrupt_balanced,"class-specific, measured shift of each class MINUS none",0.07436286468782566,0.05261398664111533,0.0957696253269933
+incremental_abrupt_balanced,"class-specific, state from labels MINUS class-specific, label-free state",0.026115190014252,0.017460422158966576,0.035778815999295166
+incremental_abrupt_balanced,"class-specific, measured shift of each class MINUS class-specific, label-free state",0.031858350381297196,0.01866483306083285,0.048525055057018124
+incremental_abrupt_balanced,"common, state from labels MINUS common, label-free state",0.03806095552499933,0.029370535792978783,0.04784714490060758
+incremental_abrupt_balanced,"common, measured shift MINUS common, label-free state",0.025438689643479895,0.015067256015564079,0.03612672750154474
+incremental_reoccurring_balanced,"class-specific, label-free state MINUS none",0.13192969527342463,0.09396042702890854,0.1713501370444821
+incremental_reoccurring_balanced,"class-specific, state from labels MINUS none",0.20215131753005355,0.154984634779094,0.24951732710581176
+incremental_reoccurring_balanced,"class-specific, measured shift of each class MINUS none",0.20765161289286538,0.1600823730145311,0.25590830188205155
+incremental_reoccurring_balanced,"class-specific, state from labels MINUS class-specific, label-free state",0.07022162225662892,0.04453331192118458,0.09745877797574139
+incremental_reoccurring_balanced,"class-specific, measured shift of each class MINUS class-specific, label-free state",0.07572191761944075,0.051445559653029854,0.10145946224955571
+incremental_reoccurring_balanced,"common, state from labels MINUS common, label-free state",0.09183695234758399,0.06885033028372388,0.11646981269165134
+incremental_reoccurring_balanced,"common, measured shift MINUS common, label-free state",0.07095302425309202,0.04773215668044947,0.0939509517897742
+gradual_balanced,"class-specific, label-free state MINUS none",0.029198785091992585,-0.036195716186608974,0.09500307180417217
+gradual_balanced,"class-specific, state from labels MINUS none",0.09502456311174534,0.05125830369771528,0.1389057196651403
+gradual_balanced,"class-specific, measured shift of each class MINUS none",0.11262814696657153,0.06304395574317545,0.16442450726380878
+gradual_balanced,"class-specific, state from labels MINUS class-specific, label-free state",0.06582577801975276,0.03386303340096235,0.09951399966291354
+gradual_balanced,"class-specific, measured shift of each class MINUS class-specific, label-free state",0.08342936187457894,0.061519068764594204,0.1098316907555436
+gradual_balanced,"common, state from labels MINUS common, label-free state",0.06932110096734356,0.05271500025256988,0.08602731565435051
+gradual_balanced,"common, measured shift MINUS common, label-free state",0.055948845058573116,0.03428455609778876,0.07592960837209457
+gradual_imbalanced,"class-specific, label-free state MINUS none",0.06800732619686178,0.05372179338792903,0.0823719445456195
+gradual_imbalanced,"class-specific, state from labels MINUS none",0.0982197402819911,0.07847732980228035,0.11805368628620597
+gradual_imbalanced,"class-specific, measured shift of each class MINUS none",0.09871605919971493,0.0779442285266345,0.12025138228611808
+gradual_imbalanced,"class-specific, state from labels MINUS class-specific, label-free state",0.030212414085129313,0.021176775355884966,0.039307695356108514
+gradual_imbalanced,"class-specific, measured shift of each class MINUS class-specific, label-free state",0.03070873300285315,0.020101501954932474,0.041830829960425746
+gradual_imbalanced,"common, state from labels MINUS common, label-free state",0.034026916547914565,0.02224296196418864,0.045689177200593435
+gradual_imbalanced,"common, measured shift MINUS common, label-free state",0.02971070550441235,0.01834290600229373,0.041481097147256396

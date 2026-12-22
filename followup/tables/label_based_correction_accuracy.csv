@@ -1,0 +1,33 @@
+stream,method,balanced_accuracy,ci_low,ci_high,source
+incremental_abrupt_balanced,none,0.42909780986990903,0.40851700195443436,0.4506264658864071,this cell
+incremental_abrupt_balanced,"common, label-free state",0.46496006382950683,0.4505400295711317,0.4782001427535192,this cell
+incremental_abrupt_balanced,"class-specific, label-free state",0.4716023241764375,0.4539778569548803,0.486220501113851,this cell
+incremental_abrupt_balanced,"common, state from labels",0.5030210193545062,0.4921025633899184,0.5129957158151557,this cell
+incremental_abrupt_balanced,"class-specific, state from labels",0.4977175141906895,0.4863197760259092,0.5077202663384723,this cell
+incremental_abrupt_balanced,"common, measured shift",0.4903987534729867,0.47968012397401816,0.4997803843240769,this cell
+incremental_abrupt_balanced,"class-specific, measured shift of each class",0.5034606745577347,0.49572621661757676,0.5108480419882648,this cell
+incremental_abrupt_balanced,adaptive reference (labels of every reading),0.7899436329029553,0.7594590336027526,0.8116113501640118,committed table
+incremental_reoccurring_balanced,none,0.31488861461729545,0.27325035388447644,0.3560156463747236,this cell
+incremental_reoccurring_balanced,"common, label-free state",0.410505293175147,0.38201444080403063,0.43729916948661657,this cell
+incremental_reoccurring_balanced,"class-specific, label-free state",0.4468183098907201,0.4180731968070565,0.4726493870600826,this cell
+incremental_reoccurring_balanced,"common, state from labels",0.502342245522731,0.49392119489681485,0.5094069287130476,this cell
+incremental_reoccurring_balanced,"class-specific, state from labels",0.517039932147349,0.5064777972906307,0.5266110715886411,this cell
+incremental_reoccurring_balanced,"common, measured shift",0.481458317428239,0.4669402136675051,0.492065725717548,this cell
+incremental_reoccurring_balanced,"class-specific, measured shift of each class",0.5225402275101608,0.5103602192278996,0.5331884943023725,this cell
+incremental_reoccurring_balanced,adaptive reference (labels of every reading),0.7673643759842298,0.6736954617942895,0.7999944846228795,committed table
+gradual_balanced,none,0.29588736656050435,0.2350034702816153,0.35372655463826363,this cell
+gradual_balanced,"common, label-free state",0.3225082277598436,0.31182797949629343,0.33347431894381063,this cell
+gradual_balanced,"class-specific, label-free state",0.32508615165249694,0.3032148204047232,0.34369222804050403,this cell
+gradual_balanced,"common, state from labels",0.3918293287271872,0.3732364679565725,0.40863663041252846,this cell
+gradual_balanced,"class-specific, state from labels",0.3909119296722497,0.3701691032200233,0.4086613936589596,this cell
+gradual_balanced,"common, measured shift",0.37845707281841673,0.3540868288273026,0.39997915890498387,this cell
+gradual_balanced,"class-specific, measured shift of each class",0.4085155135270759,0.3989879806820333,0.4178607853484079,this cell
+gradual_balanced,adaptive reference (labels of every reading),0.7362222969426008,0.6954451914191314,0.7746508761375706,committed table
+gradual_imbalanced,none,0.4521776499808552,0.42554806870997935,0.47834472462017535,this cell
+gradual_imbalanced,"common, label-free state",0.5353073144347437,0.5188386195090735,0.5506663457662972,this cell
+gradual_imbalanced,"class-specific, label-free state",0.520184976177717,0.5061447483808991,0.5336953166171359,this cell
+gradual_imbalanced,"common, state from labels",0.5693342309826582,0.5619639288307232,0.5759512512310945,this cell
+gradual_imbalanced,"class-specific, state from labels",0.5503973902628463,0.5425859492780462,0.558153098197367,this cell
+gradual_imbalanced,"common, measured shift",0.565018019939156,0.557726047453104,0.571833411725381,this cell
+gradual_imbalanced,"class-specific, measured shift of each class",0.5508937091805701,0.5427814214699848,0.5585622229809487,this cell
+gradual_imbalanced,adaptive reference (labels of every reading),0.6278361487520183,0.6152168393571734,0.6400007281261538,committed table

@@ -1,0 +1,10 @@
+step,mosquitoes
+mosquitoes with a known sex and temperature,435
+in the seven classes with at least 20 mosquitoes (split by date),351
+in classes with fewer than 20,84
+"set aside as wrong harmonics (test of slopes, Figure 3)",13
+in the test of slopes and Figure 3,338
+class of the seven that is not in the split at 25 °C,25
+left out of the split at 25 °C: below 25 °C on a date with a warmer recording,25
+"split at 25 °C, training",176
+"split at 25 °C, test",125
