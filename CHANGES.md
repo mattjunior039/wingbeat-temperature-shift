@@ -26,7 +26,7 @@ Everything below was decided on the two development streams. No confirmatory str
   1. Class weights come from the forest on temperature-independent features, as in the entry above.
   2. Every reading is corrected with the pass-1 state, class weights are taken from the frozen classifier, and the state is fitted again.
 - **Also new:** the states of all windows are fitted together, with a penalty of 400 on the total change between adjacent windows. Windows inside the training window are held at 0.
-- **Reason:** the second pass raised balanced accuracy on abrupt_balanced from 0.601 to 0.607 and changed nothing on incremental_balanced. The penalty left accuracy unchanged (0.601 to 0.603 and 0.505 to 0.511 for penalties from 0 to 800) and removed small back-and-forth moves that would count as change flags. A penalty of 1,600 lowered accuracy to 0.577 and 0.492.
+- **Reason:** the second pass raised balanced accuracy on abrupt_balanced from 0.601 to 0.604 and on incremental_balanced from 0.496 to 0.498. Two further rounds added 0.003 and nothing, so one round is used. The penalty left accuracy unchanged (0.601 to 0.603 and 0.505 to 0.511 for penalties from 0 to 800) and removed small back-and-forth moves that would count as change flags. A penalty of 1,600 lowered accuracy to 0.577 and 0.492.
 
 ### Change flags measured across a window (arm 1, H3)
 
@@ -44,6 +44,6 @@ Everything below was decided on the two development streams. No confirmatory str
 
 ### Kept as planned
 
-- The forests keep scikit-learn's default class weights. Balanced weights moved balanced accuracy by between -0.011 and +0.006.
+- The forests keep scikit-learn's default class weights. Balanced weights moved balanced accuracy on later readings by between -0.011 and +0.006.
 
 Choices the plan left open, such as how ties are broken and how the control is resampled, are listed in `arm1/NOTES.md`.

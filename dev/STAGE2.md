@@ -6,7 +6,7 @@ Development streams only: abrupt_balanced and incremental_balanced. No confirmat
 
 | Question | Tried | Result on abrupt_balanced / incremental_balanced | Decision |
 | --- | --- | --- | --- |
-| Refine the state with the frozen classifier's class weights? | 0 to 3 rounds | Common correction 0.601 to 0.607 / 0.496 to 0.498 | One round |
+| Refine the state with the frozen classifier's class weights? | 0 to 3 rounds | Common correction 0.601, 0.604, 0.606, 0.607 / 0.496, 0.498, 0.498, 0.498 | One round |
 | Penalise changes of the state between windows? | Penalty 0 to 800 | Common correction 0.601 to 0.603 / 0.505 to 0.511 | Penalty 400 |
 | A larger penalty? | 1,600 | Common 0.577 / 0.492, against 0.602 / 0.510 at 400 | No |
 | Balanced class weights in the forests? | Yes or no | Class-specific 0.610 / 0.536, against 0.606 / 0.547 without | No, keep the plan's default |

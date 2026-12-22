@@ -35,7 +35,7 @@ Departures from the wording of `ANALYSIS_PLAN.md` are listed in `CHANGES.md`. Th
 - **Bootstrap.** Test readings are resampled in blocks of 1,000, with the same resampled blocks for every method. Control readings are resampled one by one, because the control spans only two to fourteen blocks. Control and test are resampled independently.
 - **Adaptive reference seed.** 20261221, so the run can be repeated.
 - **Shuffled-window control.** Reported as the share of 1,000 random orders in which the H3 rule is met.
-- **Class weights of the forests.** Left at the plan's default. Balanced weights were tried in development and changed balanced accuracy by between -0.011 and +0.006.
+- **Class weights of the forests.** Left at the plan's default. Balanced weights were tried in development and changed balanced accuracy on later readings by between -0.011 and +0.006.
 - **A class with fewer than 20 training readings** gets a normal curve with the other classes' median spread instead of a kernel density; with fewer than 5 it is ignored when the state is estimated.
 
 ## Outputs per stream
