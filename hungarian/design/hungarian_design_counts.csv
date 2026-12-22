@@ -1,0 +1,7 @@
+group,left out,test,train,train_dates,test_dates
+Aedes albopictus F,4,47,20,13,21
+Aedes albopictus M,1,14,10,5,10
+Aedes koreicus F,3,20,19,12,10
+Aedes vexans F,3,6,12,6,4
+Culex pipiens F,7,22,71,17,7
+Culex pipiens M,7,16,44,17,7

@@ -1,0 +1,8 @@
+group,individuals,dates,distinct_temperatures,T_min,T_max,dates_below_25,dates_at_or_above_25,largest_share_one_date,sd_T_between_dates
+Aedes albopictus F,71,35,50,21.0,31.5,15,20,0.07,2.45
+Aedes albopictus M,25,15,20,22.1,31.2,5,10,0.16,2.46
+Aedes koreicus F,42,24,25,20.5,27.7,14,10,0.07,1.68
+Aedes vexans F,21,11,16,20.5,25.7,8,3,0.14,1.51
+Culex pipiens F,100,24,38,20.7,26.4,18,6,0.09,1.31
+Culex pipiens M,67,26,38,20.9,27.327272727272724,21,5,0.09,1.38
+Ochlerotatus geniculatus F,25,12,17,24.7,27.5,0,12,0.24,0.65

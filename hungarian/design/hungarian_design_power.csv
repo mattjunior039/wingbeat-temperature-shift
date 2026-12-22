@@ -1,0 +1,6 @@
+made-up world,"F1 supported, test A","F1 contradicted, test A",mean common minus none (A),"F1 supported, test B","F1 contradicted, test B",mean common minus none (B),"F2 supported, test A","F2 contradicted, test A",mean species minus common (A),"F2 supported, test B","F2 contradicted, test B",mean species minus common (B)
+no temperature effect,0.0,0.0,-0.02046027332596482,0.0,0.0,0.00031699436133503234,0.0,0.0,-0.025483606966319728,0.0,0.025,-0.0030221960762442353
+same slope in Hz for all,0.4,0.0,0.16520288370022412,0.575,0.0,0.0669197830908693,0.0,0.0,-0.02638918631604803,0.0,0.075,-0.006133644439486943
+slope 2% per degree for all,0.2,0.0,0.12654950914924318,0.3,0.0,0.04277361646781898,0.0,0.025,-0.017845010707377713,0.0,0.025,0.0050861508782617856
+"slopes of 1.5 to 2.5% per degree, by group",0.25,0.0,0.1357711134905284,0.55,0.0,0.051667039908248336,0.0,0.0,-0.0009757337815848421,0.025,0.025,0.0029728209341335935
+"slopes of 1.0 to 3.5% per degree, by group",0.225,0.0,0.12795929469466705,0.35,0.0,0.050019505090242965,0.0,0.0,0.03545496760922293,0.075,0.025,0.016042483758271005

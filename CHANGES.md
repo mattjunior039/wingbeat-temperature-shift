@@ -47,3 +47,19 @@ Everything below was decided on the two development streams. No confirmatory str
 - The forests keep scikit-learn's default class weights. Balanced weights moved balanced accuracy on later readings by between -0.011 and +0.006.
 
 Choices the plan left open, such as how ties are broken and how the control is resampled, are listed in `arm1/NOTES.md`.
+
+## 21 December 2026, after both arms, the exploratory analyses and the audit
+
+### Hungarian recordings: a planned test replaces the exploratory item
+
+- **Plan:** an exploratory check. "Refit temperature slopes per species. Test the two species-and-sex groups that have at least five individuals both at 23 °C or below and at 26 °C or above, splitting by individual."
+- **Change:** a test whose questions and rules are fixed in advance, in `hungarian/PLAN.md`.
+  - Three questions: does a correction help (F1), do species-specific slopes classify better than a common slope (F2), do the groups' slopes differ (F3).
+  - Six groups split at 25 °C, instead of two groups split at 23 and 26 °C.
+  - A second design over all temperatures and seven groups.
+  - Whole recording dates are held out, and every interval resamples recording dates.
+  - A descriptive table of the benchmark's three species in the archive's other sources replaces the plan's "cross-source comparison".
+- **Reason:** the audit found the species-specific rule of arm 2 defective and left the gain of 0.20 under the density rule exploratory. The Hungarian recordings are the only temperature-labelled data in this project that no analysis has touched. The metadata show that individuals recorded on one date share a session, so dates are kept together; and that a split at 25 °C keeps six groups where the planned one keeps two.
+- **When:** fixed before any audio was decoded; the commit that adds `hungarian/PLAN.md` is the record. Run once.
+- **Status of the result:** outside the confirmatory plan of commit `d7d63b5`. H1 to H6 stand as recorded.
+- **Stated before the run:** on made-up data with the real temperatures and dates, F2 came out "supported" in at most 8% of datasets even when slopes truly differed, so F2 will most likely be inconclusive. F3 was supported in 77% to 83% of datasets when slopes differed widely, and in 1% to 3% when they did not.
