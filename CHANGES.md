@@ -9,8 +9,41 @@ The plan was fixed in commit `d7d63b5` on 21 December 2026, before any classifie
 - **Plan:** each window's temperature state is fitted by maximum likelihood to the window's wingbeat frequencies, with the class mix left free.
 - **Change:** each reading gets class weights from a second classifier that sees only temperature-independent features (each peak as a multiple of the wingbeat frequency, the peak spread relative to it, and two energy ratios). The state is then fitted with those weights fixed. Still no labels from the window.
 - **Reason:** on the development stream abrupt_balanced the free-mix version was not identifiable. It returned a state of about -0.24 in the training segment itself, where the true state is 0, and lowered balanced accuracy on later readings from 0.567 to 0.301. A set of male readings shifted down looks the same as a set of female readings when only frequency is used.
-- **Status:** not final. The estimator is still being developed on the two development streams. No confirmatory stream has been analysed.
+- **Status:** superseded later the same day by the final form below.
 
 ### Not changed, but noted
 
 - The first 10% of abrupt_balanced holds only 262 male *Aedes albopictus* readings out of 5,284, and the frozen classifier's recall for that class is 0.064. Whether to give the classifier balanced class weights in arm 1 is open.
+
+## 21 December 2026, before the code was frozen
+
+Everything below was decided on the two development streams. No confirmatory stream had been analysed. The evidence is in `dev/STAGE2.md`.
+
+### Shift estimation, final form (arm 1)
+
+- **Plan:** one temperature-state value per window of 1,000, fitted by maximum likelihood, class mix left free.
+- **Final:** two passes, both without labels.
+  1. Class weights come from the forest on temperature-independent features, as in the entry above.
+  2. Every reading is corrected with the pass-1 state, class weights are taken from the frozen classifier, and the state is fitted again.
+- **Also new:** the states of all windows are fitted together, with a penalty of 400 on the total change between adjacent windows. Windows inside the training window are held at 0.
+- **Reason:** the second pass raised balanced accuracy on abrupt_balanced from 0.601 to 0.607 and changed nothing on incremental_balanced. The penalty left accuracy unchanged (0.601 to 0.603 and 0.505 to 0.511 for penalties from 0 to 800) and removed small back-and-forth moves that would count as change flags. A penalty of 1,600 lowered accuracy to 0.577 and 0.492.
+
+### Change flags measured across a window (arm 1, H3)
+
+- **Plan:** a change is flagged when the state moves between adjacent windows by more than a threshold fixed on the development streams.
+- **Final:** the move is measured across one window, as the state of the next window minus the state of the one before. Flags on neighbouring windows in the same direction count as one change, placed where the move is largest. The threshold is 0.10.
+- **Reason:** a change that falls inside a window splits its jump across two boundaries. The documented change at reading 19500 of abrupt_balanced showed as +0.084 and +0.064 between adjacent windows and as +0.148 across the window.
+- **How it did in development:** three of the five documented changes of abrupt_balanced flagged and nothing else; one false flag in incremental_balanced. The label-free state is noisy enough that no threshold separates real changes from noise cleanly.
+
+### The control and the test set are compared on the same classes (arm 1, H1)
+
+- **Plan:** H1 is matched-control accuracy minus uncorrected test accuracy, both on readings that occur in neither development stream.
+- **Final:** both sides are averaged over the same classes: those with at least 30 scored readings in the control and in the test set. Classes left out are listed in each stream's summary file.
+- **Reason:** leaving out shared readings can empty a class in the control. In abrupt_balanced every male *Aedes albopictus* reading of the training window also occurs in incremental_balanced. The unshared control averaged five classes and the test set six, which put the cost at 0.248. On the same five classes it is 0.150; on all readings and six classes it is 0.132.
+- **Scope:** H2 and H4 compare methods on one and the same test set and are not affected.
+
+### Kept as planned
+
+- The forests keep scikit-learn's default class weights. Balanced weights moved balanced accuracy by between -0.011 and +0.006.
+
+Choices the plan left open, such as how ties are broken and how the control is resampled, are listed in `arm1/NOTES.md`.

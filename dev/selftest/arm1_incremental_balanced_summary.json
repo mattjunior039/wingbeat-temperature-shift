@@ -1,0 +1,87 @@
+{
+  "stream": "incremental_balanced",
+  "file_sha256": "0f2a87e7f1bf9a2ede162deff83dec21fa39a3bdd1d3311c93301fea5c088a34",
+  "frozen_commit": null,
+  "role": "development",
+  "readings": 57018,
+  "dropped_non_finite": 0,
+  "training_window": 5701,
+  "train": 3990,
+  "control": 1711,
+  "control_unshared": 1442,
+  "test": 51317,
+  "test_unshared": 37371,
+  "train_class_counts": {
+    "Ae. aegypti F": 666,
+    "Ae. aegypti M": 663,
+    "Ae. albopictus F": 666,
+    "Ae. albopictus M": 664,
+    "Cx. quinquefasciatus F": 665,
+    "Cx. quinquefasciatus M": 666
+  },
+  "classes_scored_in_control": {
+    "unshared": [
+      "Ae. aegypti F",
+      "Ae. aegypti M",
+      "Ae. albopictus F",
+      "Ae. albopictus M",
+      "Cx. quinquefasciatus F",
+      "Cx. quinquefasciatus M"
+    ],
+    "all": [
+      "Ae. aegypti F",
+      "Ae. aegypti M",
+      "Ae. albopictus F",
+      "Ae. albopictus M",
+      "Cx. quinquefasciatus F",
+      "Cx. quinquefasciatus M"
+    ]
+  },
+  "windows": 57,
+  "windows_held_at_zero": 5,
+  "bootstrap_blocks": 52,
+  "windows_not_converged": {
+    "common": 0,
+    "class_specific": 0
+  },
+  "settings": {
+    "seed": 20261221,
+    "window": 1000,
+    "trees": 500,
+    "class_weight": null,
+    "anchor_trees": 300,
+    "k_nn": 8,
+    "mix": 0.9,
+    "lambda": 400.0,
+    "flag_span": 2,
+    "flag_threshold": 0.1,
+    "match_within": 1000,
+    "n_boot": 2000,
+    "n_shuffle": 1000,
+    "min_effect": 0.05,
+    "min_class_n": 30,
+    "beta": [
+      1.0224349686869203,
+      1.4667596958010929,
+      1.1584055165082885,
+      1.0547585809092266,
+      0.5036655193777477,
+      0.7939757187167245
+    ]
+  },
+  "change_detection": {
+    "flags": [
+      [
+        48500.0,
+        0.13599999999999995
+      ]
+    ]
+  },
+  "decisions": {
+    "H1": true,
+    "H2": true,
+    "H3": null,
+    "H4": false
+  },
+  "seconds": 116.7
+}

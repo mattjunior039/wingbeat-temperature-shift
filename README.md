@@ -9,7 +9,7 @@ Optical insect sensors identify species from wingbeat frequency, and wingbeat fr
 - **21 December 2026:** analysis plan fixed and committed here before any classifier was trained. See [ANALYSIS_PLAN.md](ANALYSIS_PLAN.md).
 - The plan is not filed with a registry. This repository's history is the record of what was decided and when.
 - **21 December 2026:** arm 2 run once, with its script committed before the run. A classifier moved across 25 °C loses 25 points of balanced accuracy; one common temperature slope recovers 20 of them; species-specific slopes do not beat the common slope. See [arm2/RESULTS.md](arm2/RESULTS.md).
-- Arm 1 is in development on two development streams. See [dev/STAGE1.md](dev/STAGE1.md) and [CHANGES.md](CHANGES.md). No confirmatory stream has been analysed.
+- **21 December 2026:** arm 1 code frozen after development on two development streams. See [arm1/NOTES.md](arm1/NOTES.md), [dev/STAGE2.md](dev/STAGE2.md) and [CHANGES.md](CHANGES.md). The frozen commit is recorded in [arm1/FROZEN.md](arm1/FROZEN.md). No confirmatory stream has been analysed yet.
 
 ## Two arms
 

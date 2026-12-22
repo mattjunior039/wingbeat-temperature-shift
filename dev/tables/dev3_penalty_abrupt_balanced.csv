@@ -1,0 +1,7 @@
+penalty,state_rms_diff_from_labelled,changes_over_0.03,common_later_readings
+0,0.046,13,0.603
+50,0.046,13,0.602
+100,0.046,13,0.602
+200,0.045,12,0.602
+400,0.044,9,0.602
+800,0.044,7,0.601
