@@ -1,0 +1,15 @@
+{
+  "data": "dosreis2018_WBFInsects.csv sha256 24dc3f12c69e9e3a8e206e2a361ae5937da7c3e4700579e4727a6b1ec3ef69ae",
+  "seed": 20261221,
+  "t_ref": 25.0,
+  "n_trees": 500,
+  "n_boot": 2000,
+  "verdict": {
+    "H5 supported": true,
+    "H6 supported": false
+  },
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "scikit_learn": "1.9.1"
+}

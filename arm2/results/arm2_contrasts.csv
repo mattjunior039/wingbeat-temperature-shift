@@ -1,0 +1,7 @@
+contrast,difference,ci_low,ci_high
+H5 cost: control (none) minus test (none),0.2512,0.233,0.2695
+H6a: species-specific minus none (test),0.1733,0.1653,0.1813
+H6b: species-specific minus common (test),-0.026,-0.0349,-0.0171
+reported: common minus none (test),0.1993,0.1916,0.2066
+reported: general minus none (test),0.147,0.1394,0.1544
+reported: species-specific minus general (test),0.0263,0.0174,0.0345

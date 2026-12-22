@@ -1,0 +1,9 @@
+correction,part,readings,balanced_accuracy,ci_low,ci_high
+none,control,15210,0.5209,0.5035,0.5382
+none,test,50700,0.2697,0.2646,0.2747
+general,control,15210,0.671,0.6524,0.6896
+general,test,50700,0.4167,0.4109,0.4226
+common,control,15210,0.6703,0.6518,0.6888
+common,test,50700,0.469,0.4625,0.4751
+species,control,15210,0.4779,0.4655,0.4906
+species,test,50700,0.443,0.4369,0.449
