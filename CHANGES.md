@@ -111,3 +111,30 @@ All commits were pushed to this repository together, later than the dates they c
 `hungarian/PLAN.md` describes the temperature of the Hungarian recordings as an outdoor air temperature, "the air temperature on the recording day". That description was written from the metadata table alone and is wrong. According to the paper that describes the recordings ([Augustin et al. 2026](https://doi.org/10.1371/journal.pone.0343060)), the temperature was logged inside the recording box during each recording. The room was not climate-controlled, and a heater kept the box at 20 °C or above.
 
 The plan is left as it was committed. No result depends on the wording: every analysis used the temperature column of the metadata table, and the temperature still varies with the season and so with the recording date.
+
+## 22 December 2026
+
+### Correction: the five labels of WBFInsects are classes, not species
+
+`ANALYSIS_PLAN.md` and the write-ups of arm 2 call the five labels of WBFInsects species and speak of species-specific slopes. The wording came from the file, whose label column is named `species`. When the plan was written, the paper that describes the file had not been read in full, and the plan marks it so. It has now been read in full ([dos Reis, Maletzke and Batista 2018](https://doi.org/10.1145/3167132.3167189)).
+
+- **What the paper says.** The file was collected in the laboratory with an optical sensor. It holds three species: *Aedes aegypti*, *Aedes albopictus* and *Culex quinquefasciatus*. The two *Aedes* species are divided by sex, which gives five classes. The paper does not say which label is which class, and neither does the file.
+- **Check against the file.** The number of readings per label on each side of 25 °C equals Table 1 of the paper, for all ten counts (`corrections/wbfinsects_counts_against_paper.csv`).
+- **What changes.** Wording only. A slope per label is a slope per class, so "species-specific" in the plan, in `arm2/`, in `AUDIT.md` and in `exploratory/` is to be read as "class-specific". Those files are left as they were committed. `README.md` now says class. In figure 1, the fifth correction of panel a is labelled "class slopes"; 1,953 of 3,913,950 pixels changed, all within one box of 143 by 38 pixels at that label.
+- **What does not change.** No analysis, number or verdict. Every analysis used the label column as it stands in the file.
+- **What it means for the open question.** The fitted slopes of the five labels run from 8.3 to 31.2 Hz per °C. The labels are species and sexes, and it is not known which is which, so that spread cannot be assigned to species or to sex.
+- **The plan's question to the authors.** The plan lists a question for the benchmark's authors: which species the five labels are. The paper says which classes the file holds. Which label is which class stays open.
+
+**Descriptive numbers added with this correction.** They were computed after every planned result was known, on the training readings of arm 2, with the split and the slope fits of `arm2/run_arm2.py` (`corrections/wbfinsects_labels.csv`). The percentage is the slope divided by the fitted frequency at 25 °C, as in `hungarian/run_test.py`. The last column is the slope that the general equation of Saha et al. (2024) gives at that frequency.
+
+| Label | Training readings | Fitted frequency at 25 °C (Hz) | Slope (Hz per °C) | Slope (% per °C) | General equation (Hz per °C) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 1,448 | 504 | 8.3 | 1.7 | 9.6 |
+| 2 | 3,008 | 761 | 31.2 | 4.1 | 7.4 |
+| 3 | 4,845 | 515 | 22.8 | 4.4 | 9.6 |
+| 4 | 393 | 749 | 29.3 | 3.9 | 7.6 |
+| 5 | 25,796 | 575 | 10.1 | 1.8 | 9.5 |
+
+**What the paper reports for this file.** Random forests were trained on 100 readings from each side of 25 °C, in ten repetitions. Always using the model of the right side gave 77.8% accuracy, one model trained on both sides 66.0%, and the paper's label-free choice between the two models 75.7%. These are plain accuracies in a file where one label holds 59% of the readings, so they cannot be set beside the balanced accuracies of arm 2. The paper does not train on one side of 25 °C and test on the other, and it tests no correction of the frequency. Its authors note that their statistic is sensitive to changes in the class proportions, which is the confound that the exploratory analysis of arm 1 met.
+
+The code and its output are in `corrections/wbfinsects_classes.ipynb`. Its two cells ran shortly before midnight on 21 December, Pacific time, and were committed on 22 December.

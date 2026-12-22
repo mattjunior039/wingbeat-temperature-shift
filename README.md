@@ -9,7 +9,7 @@ Optical insect sensors identify species from wingbeat frequency, and wingbeat fr
 1. **A temperature change costs accuracy.** A classifier lost 7 to 25 points of balanced accuracy on four benchmark streams, and 25 points when it was moved across 25 °C.
 2. **With a thermometer, a simple correction recovers most of the loss.** One fitted slope recovers 20 of the 25 points. A published equation with nothing fitted recovers 15.
 3. **Without a thermometer, the correction built here recovers little.** It estimates the temperature shift from unlabelled readings. It beat no correction on three of four streams, and it met none of the three targets set for it in advance.
-4. **Whether each species needs its own slope is open.** The planned test said no, but an audit found its rule defective. A re-analysis after the fact says yes, by 20 points. A test on fresh recordings could not decide.
+4. **Whether each class of insect (a species and a sex) needs its own slope is open.** The planned test said no, but an audit found its rule defective. A re-analysis after the fact says yes, by 20 points. A test on fresh recordings could not decide.
 
 ![Balanced accuracy with and without a temperature correction](figures/fig1_cost_and_recovery.png)
 
@@ -26,20 +26,20 @@ Every question and its pass mark were fixed before the data were analysed.
 | H3 | Does the estimated shift find the documented temperature changes, and little else? | One stream | Not supported | Both changes found, plus three other flags; two were allowed |
 | H4 | Does it come close to a learner that is told every label? | Four streams | Not supported, 0 of 4 streams | Behind by 0.108 to 0.411 |
 | H5 | Does a temperature change cost accuracy when the temperature is known? | 101,400 readings with temperature | **Supported** | Loss of 0.251 (0.233 to 0.270) |
-| H6 | Do species-specific slopes beat one common slope? | Same | Not supported; the rule was later found defective | −0.026 (−0.035 to −0.017) |
+| H6 | Do class-specific slopes beat one common slope? | Same | Not supported; the rule was later found defective | −0.026 (−0.035 to −0.017) |
 | F1 | Does a correction help on fresh recordings? | 435 mosquitoes recorded in Hungary | Inconclusive | +0.038 (−0.123 to +0.124) |
-| F2 | Do species-specific slopes beat a common slope there? | Same | Inconclusive | +0.067 (−0.190 to +0.122) |
-| F3 | Do the species' slopes differ there? | Same | Not supported | p = 0.86 |
+| F2 | Do group-specific slopes beat a common slope there? | Same | Inconclusive | +0.067 (−0.190 to +0.122) |
+| F3 | Do the groups' slopes differ there? | Same | Not supported | p = 0.86 |
 
-Scores are balanced accuracy: the share identified correctly, averaged over classes, from 0 to 1. A point is 0.01. Brackets are 95% intervals. For F1 and F2 the number is from the design that trains below 25 °C and tests above; the second design was inconclusive as well.
+Scores are balanced accuracy: the share identified correctly, averaged over classes, from 0 to 1. A point is 0.01. Brackets are 95% intervals. For F1 and F2 the number is from the design that trains below 25 °C and tests above; the second design was inconclusive as well. A class is a species and a sex, and so is a group in the fresh recordings.
 
 ## What was tested
 
 | | Arm 1: no thermometer | Arm 2: with a thermometer | Fresh recordings |
 | --- | --- | --- | --- |
-| Data | INSECTS stream benchmark (Souza et al. 2020): optical-sensor readings of three mosquito species, both sexes. The temperature changes along each stream and is withheld. | WBFInsects (dos Reis et al. 2018): 101,400 readings of five species, each with a wingbeat frequency and an air temperature from 17.8 to 33.1 °C. | mosquiTUNER, Hungarian recordings: 4,405 microphone clips. 435 mosquitoes have a known sex and air temperature, from 20.5 to 31.5 °C. |
+| Data | INSECTS stream benchmark (Souza et al. 2020): optical-sensor readings of three mosquito species, both sexes. The temperature changes along each stream and is withheld. | WBFInsects (dos Reis et al. 2018): 101,400 laboratory readings of five classes (three mosquito species, two of them split by sex), each with a wingbeat frequency and an air temperature from 17.8 to 33.1 °C. | mosquiTUNER, Hungarian recordings: 4,405 microphone clips. 435 mosquitoes have a known sex and air temperature, from 20.5 to 31.5 °C. |
 | Setup | Train on the first tenth of a stream. Test on the rest. | Train below 25 °C. Test at 25 °C and above. | Train below 25 °C and test above. A second design uses all temperatures and holds out whole recording days. |
-| Correction | Estimate the frequency shift from unlabelled readings and undo it, with one factor for all classes or one per class. | Move each frequency to 25 °C with a published equation, with one fitted slope, or with one slope per species. | The same three corrections. |
+| Correction | Estimate the frequency shift from unlabelled readings and undo it, with one factor for all classes or one per class. | Move each frequency to 25 °C with a published equation, with one fitted slope, or with one slope per class. | The same three corrections. |
 | Questions | H1 to H4 | H5 and H6 | F1 to F3 |
 
 ## How the study was run
@@ -53,26 +53,27 @@ Scores are balanced accuracy: the share identified correctly, averaged over clas
 
 ## Where to find what
 
-All steps were made on 21 December 2026, in this order.
+All steps but the last were made on 21 December 2026, in this order. The last was committed on 22 December 2026.
 
 | Step | Result | Write-up |
 | --- | --- | --- |
 | Analysis plan fixed, before any classifier was trained | | [ANALYSIS_PLAN.md](ANALYSIS_PLAN.md) |
-| Arm 2 run once, with its script committed before the run | A classifier moved across 25 °C loses 25 points. One common slope recovers 20 of them. By the plan's rule, species-specific slopes do not beat the common slope. | [arm2/RESULTS.md](arm2/RESULTS.md) |
+| Arm 2 run once, with its script committed before the run | A classifier moved across 25 °C loses 25 points. One common slope recovers 20 of them. By the plan's rule, class-specific slopes do not beat the common slope. | [arm2/RESULTS.md](arm2/RESULTS.md) |
 | Arm 1 code frozen, after development on two streams | | [arm1/NOTES.md](arm1/NOTES.md), [dev/STAGE2.md](dev/STAGE2.md), [arm1/FROZEN.md](arm1/FROZEN.md) |
 | Arm 1 confirmatory run, once, at the frozen commit | The cost of a temperature change is confirmed on all four streams (H1). H2, H3 and H4 are not confirmed. | [arm1/RESULTS.md](arm1/RESULTS.md) |
 | Exploratory analyses from the plan, and two figures | The label-free state follows the public temperature levels (correlation 0.62 to 0.89 in five of six streams), but its largest moves mark blocks of a single class. | [exploratory/EXPLORATORY.md](exploratory/EXPLORATORY.md) |
-| First audit, of both arms | No test label or test reading leaks into any score. The species-specific rule of arm 2 was defective. With a likelihood-based classifier, species-specific slopes beat the common slope by 0.20 on the same data; this is exploratory. | [AUDIT.md](AUDIT.md) |
-| Hungarian recordings, with plan and scripts committed before any audio was decoded | F1 and F2 are inconclusive in both designs, and F3 is not supported. The recordings are too few and too scattered to test species-specific correction. Pooled, frequency rises by about 2% per °C, in line with the published general equation. | [hungarian/PLAN.md](hungarian/PLAN.md), [hungarian/RESULTS.md](hungarian/RESULTS.md) |
+| First audit, of both arms | No test label or test reading leaks into any score. The class-specific rule of arm 2 was defective. With a likelihood-based classifier, class-specific slopes beat the common slope by 0.20 on the same data; this is exploratory. | [AUDIT.md](AUDIT.md) |
+| Hungarian recordings, with plan and scripts committed before any audio was decoded | F1 and F2 are inconclusive in both designs, and F3 is not supported. The recordings are too few and too scattered to test group-specific correction. Pooled, frequency rises by about 2% per °C, in line with the published general equation. | [hungarian/PLAN.md](hungarian/PLAN.md), [hungarian/RESULTS.md](hungarian/RESULTS.md) |
 | Second audit, of the Hungarian test and of the matched control of arm 1 | No leakage and no change to any verdict. Two flaws in the design of the Hungarian test: intervals biased low in one design, a bias against correction in the other. The frequency estimate was confirmed against a second estimator. | [AUDIT_2.md](AUDIT_2.md) |
+| Correction, after the paper that describes WBFInsects was read in full | The five labels of that file are classes: three mosquito species, two of them split by sex. The plan and the write-ups above call them species. No analysis, number or verdict changes. Figure 1 was relabelled. | [CHANGES.md](CHANGES.md), [corrections/wbfinsects_classes.ipynb](corrections/wbfinsects_classes.ipynb) |
 
-The folders hold the scripts, tables and notebooks behind each write-up. The three figures are in `figures/`.
+The folders hold the scripts, tables and notebooks behind each write-up. The three figures are in `figures/`. The plan and the write-ups of 21 December keep the word species for the five labels of WBFInsects; read it there as class.
 
 ## About the commit history
 
 The plan is not filed with a registry. The commit history is the record of what was decided and when, and any change made after the first commit of `ANALYSIS_PLAN.md` is logged in [CHANGES.md](CHANGES.md).
 
-This repository was assembled on 21 December 2026 from an earlier private one. Commit author fields and tool-specific text in the notebooks changed on the way; plans, scripts, results, commit messages and dates did not. Commit hashes therefore differ from those cited in the documents, and all commits were pushed here together. [CHANGES.md](CHANGES.md) lists each commit's cited and present hash and says what the dates mean.
+This repository was assembled on 21 December 2026 from an earlier private one. Commit author fields and tool-specific text in the notebooks changed on the way; plans, scripts, results, commit messages and dates did not. Commit hashes therefore differ from those cited in the documents, and the commits that hold the plans, scripts and results were pushed here together. Commits made after that push are corrections. [CHANGES.md](CHANGES.md) describes each of them, lists each earlier commit's cited and present hash, and says what the dates mean.
 
 ## Data
 
@@ -115,7 +116,7 @@ The frequencies this gave are stored in `hungarian/results/hungarian_clips.csv`,
 ## Sources
 
 - Souza, dos Reis, Maletzke and Batista (2020), [Challenges in benchmarking stream learning algorithms with real-world data](https://arxiv.org/abs/2005.00113): the INSECTS streams.
-- dos Reis, Maletzke and Batista (2018), [Unsupervised context switch for classification tasks on data streams with recurrent concepts](https://doi.org/10.1145/3167132.3167189), and its [data files](https://github.com/denismr/Unsupervised-Context-Switch-For-Classification-Tasks/tree/master/data): the WBFInsects readings. Only the data files were used.
+- dos Reis, Maletzke and Batista (2018), [Unsupervised context switch for classification tasks on data streams with recurrent concepts](https://doi.org/10.1145/3167132.3167189), and its [data files](https://github.com/denismr/Unsupervised-Context-Switch-For-Classification-Tasks/tree/master/data): the WBFInsects readings and their description.
 - [mosquiTUNER on Zenodo](https://doi.org/10.5281/zenodo.24118590) (CC BY 4.0): the Hungarian recordings.
 - Saha, Genoud, Park and Thomas (2024), [Temperature dependency of insect's wingbeat frequencies](https://doi.org/10.3390/insects15050342): the general equation.
 
