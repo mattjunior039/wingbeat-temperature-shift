@@ -1,0 +1,23 @@
+,committed estimator (the run),"second estimator, every clip",only clips on which the two agree
+individuals,435,435,411
+groups_A,6,6,5
+groups_B,7,7,7
+unstable_share,0.053,0.117,0.036
+set_aside_wrong_harmonic_F3,13,51,8
+median_scatter_percent,11.7,15.7,11.9
+one_slope_hz_per_degC,8.0,1.27,10.09
+one_slope_percent_per_degC,1.75,0.16,2.2
+A_none,0.44,0.379,0.49
+B_none,0.384,0.3,0.409
+A_common_minus_none,+0.038 (-0.123 to +0.124),-0.028 (-0.100 to +0.084),-0.017 (-0.110 to +0.177)
+A_species_minus_common,+0.067 (-0.190 to +0.122),-0.065 (-0.198 to +0.092),+0.060 (-0.159 to +0.134)
+B_common_minus_none,-0.028 (-0.084 to +0.013),+0.010 (+0.002 to +0.020),+0.024 (-0.032 to +0.083)
+B_species_minus_common,+0.012 (-0.005 to +0.030),+0.034 (+0.002 to +0.068),-0.011 (-0.043 to +0.021)
+F1_A,inconclusive,inconclusive,inconclusive
+F1_B,inconclusive,inconclusive,inconclusive
+F2_A,inconclusive,inconclusive,inconclusive
+F2_B,inconclusive,inconclusive,inconclusive
+F3,not supported,not supported,not supported
+F3_p_hz,0.8635,0.2045,0.751
+F3_p_log,0.842,0.0755,0.7545
+male_to_female,"{""Aedes albopictus"": 1.31, ""Culex pipiens"": 1.79}","{""Aedes albopictus"": 1.16, ""Culex pipiens"": 1.77}","{""Aedes albopictus"": 1.35, ""Culex pipiens"": 1.78}"

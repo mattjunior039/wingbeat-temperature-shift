@@ -1,0 +1,8 @@
+contrast,estimate,mean_of_resamples,percentile (the plan),bias-corrected percentile,"test dates resampled, model as fitted"
+common minus none,0.038,0.005,-0.123 to +0.124,-0.042 to +0.213,-0.125 to +0.127
+species minus common,0.067,-0.018,-0.190 to +0.122,+0.015 to +0.222,-0.004 to +0.190
+species minus none,0.106,-0.013,-0.188 to +0.135,+0.070 to +0.244,-0.000 to +0.213
+"accuracy, none",0.44,0.429,+0.307 to +0.540,,+0.345 to +0.533
+"accuracy, general",0.486,0.445,+0.313 to +0.572,,+0.359 to +0.574
+"accuracy, common",0.479,0.434,+0.311 to +0.561,,+0.351 to +0.565
+"accuracy, species",0.546,0.416,+0.252 to +0.562,,+0.455 to +0.633

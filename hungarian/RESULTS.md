@@ -158,6 +158,16 @@ No version comes near 0.05.
 
 As planned, no test was made and nothing is concluded from this table. A comparison across sources needs an estimator validated on 0.1-s optical clips.
 
+## Second audit, after this result
+
+A second audit looked at this test in full. It is in [`../AUDIT_2.md`](../AUDIT_2.md). No verdict changes. What it adds:
+
+- **The frequency estimate holds up, but it is the weakest link.** A second, independent estimator disagrees on 28% of clips. Where they disagree, the spectrum, the agreement between an individual's clips and the agreement within a species all favour the committed estimator. Run again on the clips where both agree, every verdict is the same and the scatter is still 11.9%.
+- **The pooled slope is about 2% per °C.** It is 1.75% in the run above and 2.2% on the clips where both estimators agree.
+- **The intervals of test A are biased low.** They refit on resampled training dates, which hold 64% of the distinct training individuals, so the resampled scores sit below the scores above (0.416 against 0.546 for species slopes). With the fitted model kept, species minus common is −0.004 to +0.190. F2 in test A stays inconclusive, with the estimate on the favourable side.
+- **Test B is biased against correction.** The species were recorded at different temperatures, so an uncorrected classifier can use the temperature as a clue to the species.
+- **No leakage.** No individual has two species, sexes or dates, no recording is on both sides, and no two clips hold the same audio.
+
 ## What this means for the write-up
 
 - The claim that species-specific slopes help rests on the exploratory re-analysis of the WBFInsects file and nothing else. It stays exploratory.
