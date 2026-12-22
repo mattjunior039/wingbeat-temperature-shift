@@ -189,3 +189,11 @@ A review of the draft preprint raised points that the tables could answer. The c
 - **Smaller numbers.** The share of the loss that each correction won back, the mean temperature of the two sides of WBFInsects, the share of readings above the range that the general equation was fitted on, and a count of the mosquitoes in each part of the Hungarian test.
 
 The figure of the first check is `figures/label_based_shift_along_streams.png`. `figures/fig2_state_along_stream.png` belongs to the first exploratory write-up and is unchanged.
+
+### Correction: a sign in the second audit
+
+Finding 6 of `AUDIT_2.md` says that holding out whole blocks changes the matched control of arm 1 "by −0.005 to +0.024". The table behind that sentence (`audit2/tables/audit2_arm1_control_split.csv`) holds the random split minus the blocks of 200, so the sentence has the sign reversed. Holding out whole blocks changes the control by −0.024 to +0.005. The audit's conclusion stands: the change is within the spread between random splits (0.003 to 0.029), and H1 is not affected. `AUDIT_2.md` is left as committed. The column is recomputed in `followup/checks_after_review.ipynb`, cell 2.
+
+### Wording: the README no longer says that the label-free correction recovers little
+
+The third finding on the front page said that, without a thermometer, the correction built here "recovers little". On the classes that the control and the test set share, the label-free correction won back 23% to 74% of the loss, depending on the stream and the version, and 42% to 47% over the four streams together (`followup/FOLLOWUP.md`, section 3). `arm1/RESULTS.md` already says that it recovers part of the loss. The README now says "recovers only part of the loss". The verdicts on H2, H3 and H4 are unchanged.
