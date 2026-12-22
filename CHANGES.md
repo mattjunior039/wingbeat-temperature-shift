@@ -103,3 +103,11 @@ All commits were pushed to this repository together, later than the dates they c
 | 21:51 | `b8bacae` | `19bd2e8` | Hungarian recordings, result: F1 and F2 inconclusive in both designs, F3 not supported (one … |
 | 22:21 | `a5ffab5` | `341a53b` | Second audit: the Hungarian test in full, the matched control of arm 1, the frozen code. No … |
 | 22:31 | `0924f79` | `ad64b48` | Figure 2 redrawn: flag key and track names moved out of the plot area so that no dashed line … |
+
+## 21 December 2026
+
+### Correction: how the temperature of the Hungarian recordings was measured
+
+`hungarian/PLAN.md` describes the temperature of the Hungarian recordings as an outdoor air temperature, "the air temperature on the recording day". That description was written from the metadata table alone and is wrong. According to the paper that describes the recordings ([Augustin et al. 2026](https://doi.org/10.1371/journal.pone.0343060)), the temperature was logged inside the recording box during each recording. The room was not climate-controlled, and a heater kept the box at 20 °C or above.
+
+The plan is left as it was committed. No result depends on the wording: every analysis used the temperature column of the metadata table, and the temperature still varies with the season and so with the recording date.
