@@ -1,0 +1,27 @@
+{
+  "archive_bytes": 7690222527,
+  "archive_md5": "ce1ee9517978aafe39b7228f57406f4f",
+  "md5_equals_zenodo": true,
+  "hungarian": {
+    "clips": 4405,
+    "largest_difference": 0.0,
+    "tables_identical": true,
+    "files_identical": true
+  },
+  "cross": {
+    "clips": 3000,
+    "largest_difference": 0.0,
+    "tables_identical": true,
+    "files_identical": true
+  },
+  "test_outputs_identical": {
+    "hungarian_A_accuracy.csv": true,
+    "hungarian_A_contrasts.csv": true,
+    "hungarian_B_accuracy.csv": true,
+    "hungarian_B_contrasts.csv": true,
+    "hungarian_F3_slopes_differ.csv": true,
+    "hungarian_slopes.csv": true,
+    "hungarian_individuals.csv": true,
+    "hungarian_summary.json": true
+  }
+}

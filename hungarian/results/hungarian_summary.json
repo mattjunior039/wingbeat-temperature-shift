@@ -1,0 +1,109 @@
+{
+  "frequency_estimate_usable": true,
+  "F1_common_beats_none_test_A": "inconclusive",
+  "F1_common_beats_none_test_B": "inconclusive",
+  "F2_species_beats_common_test_A": "inconclusive",
+  "F2_species_beats_common_test_B": "inconclusive",
+  "F3_slopes_differ_between_groups": "not supported",
+  "F3_tests": {
+    "hz": {
+      "F_plain": 0.7432448905956399,
+      "df1": 6,
+      "df2": 324,
+      "p_plain": 0.6151740575131253,
+      "wald_clustered": 0.5776651896483367,
+      "dates": 57,
+      "p_robust": 0.7464845251907788,
+      "p_wild": 0.8635
+    },
+    "log": {
+      "F_plain": 1.0041785804554169,
+      "df1": 6,
+      "df2": 324,
+      "p_plain": 0.42246749710739073,
+      "wald_clustered": 0.5968023063366449,
+      "dates": 57,
+      "p_robust": 0.7315734732029366,
+      "p_wild": 0.842
+    },
+    "hz_all_individuals": {
+      "F_plain": 0.9807176854097157,
+      "df1": 6,
+      "df2": 337,
+      "p_plain": 0.43813524344892796,
+      "wald_clustered": 1.5389027965789268,
+      "dates": 57,
+      "p_robust": 0.18250930994558495,
+      "p_wild": 0.397
+    },
+    "log_all_individuals": {
+      "F_plain": 1.1358685090077714,
+      "df1": 6,
+      "df2": 337,
+      "p_plain": 0.3409846737144211,
+      "wald_clustered": 1.810916309648964,
+      "dates": 57,
+      "p_robust": 0.11350362406128184,
+      "p_wild": 0.2945
+    }
+  },
+  "groups_A": [
+    "Aedes albopictus F",
+    "Aedes albopictus M",
+    "Aedes koreicus F",
+    "Aedes vexans F",
+    "Culex pipiens F",
+    "Culex pipiens M"
+  ],
+  "groups_B": [
+    "Aedes albopictus F",
+    "Aedes albopictus M",
+    "Aedes koreicus F",
+    "Aedes vexans F",
+    "Culex pipiens F",
+    "Culex pipiens M",
+    "Ochlerotatus geniculatus F"
+  ],
+  "A_train_individuals": 176,
+  "A_test_individuals": 125,
+  "A_left_out": 25,
+  "A_train_dates": 21,
+  "A_test_dates": 32,
+  "A_training_wrong_harmonic": 6,
+  "A_mean_temperature_train": 23.17159090909091,
+  "A_mean_temperature_test": 26.557818181818178,
+  "A_common_slope": 9.248950557180244,
+  "A_cost_control_minus_test_none": {
+    "difference": 0.1148479522547981,
+    "ci_low": -0.05894488428899565,
+    "ci_high": 0.2802571797898036
+  },
+  "B_individuals": 351,
+  "B_dates": 57,
+  "clips": 4405,
+  "clips_with_frequency": 4405,
+  "individuals": 435,
+  "checks": {
+    "median_relative_spread_within_individual": 0.014504563233376736,
+    "share_of_unstable_individuals": 0.052873563218390804,
+    "male_to_female_ratio Aedes albopictus": 1.3113988124209086,
+    "male_to_female_ratio Aedes japonicus": 1.4797178130511452,
+    "male_to_female_ratio Aedes koreicus": 1.3471708842763717,
+    "male_to_female_ratio Culex pipiens": 1.7869969040247669,
+    "male_to_female_ratio Ochlerotatus annulipes": 1.2909053156146209,
+    "male_to_female_ratio Ochlerotatus geniculatus": 1.4737430167597756
+  },
+  "settings": {
+    "seed": 20261221,
+    "t_split": 25.0,
+    "min_train": 10,
+    "min_test": 5,
+    "min_group": 20,
+    "n_boot": 2000,
+    "n_wild": 1999,
+    "min_effect": 0.05,
+    "octave": 1.6,
+    "max_spread": 0.05,
+    "max_unstable": 0.2
+  }
+}

@@ -63,3 +63,14 @@ Choices the plan left open, such as how ties are broken and how the control is r
 - **When:** fixed before any audio was decoded; the commit that adds `hungarian/PLAN.md` is the record. Run once.
 - **Status of the result:** outside the confirmatory plan of commit `d7d63b5`. H1 to H6 stand as recorded.
 - **Stated before the run:** on made-up data with the real temperatures and dates, F2 came out "supported" in at most 8% of datasets even when slopes truly differed, so F2 will most likely be inconclusive. F3 was supported in 77% to 83% of datasets when slopes differed widely, and in 1% to 3% when they did not.
+
+### Hungarian recordings: what was added after the run
+
+The run itself followed `hungarian/PLAN.md` without change. Four descriptive tables were added afterwards and are marked as such in `hungarian/RESULTS.md`:
+
+- The scatter of individuals around their group's line, and what F3 could detect with that scatter. **Reason:** the design check had assumed a scatter of 5%. The recordings show 10.5% to 16.9%, so the detection rates stated in the plan for F3 were too high, and "not supported" needed that correction to be read properly.
+- Recall per group and the table of confusions in test B.
+- Median frequency by microphone, because the file headers give a sample rate that the metadata table does not.
+
+One thing differs from the plan's last paragraph. The sample from the other sources was read from two further byte ranges of the archive, fetched from Zenodo into the partial copy, and not from the full download, which was still running. Each file's CRC-32 was checked on reading, as for the Hungarian clips.
+

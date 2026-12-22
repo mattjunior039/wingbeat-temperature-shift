@@ -95,9 +95,9 @@ Done within arm 2: the general equation of Saha 2024 raised balanced accuracy on
 
 Re-examined in the audit, which found the planned rule defective. With a smooth density per species, species slopes score 0.666 on the test side against 0.466 for the common slope. The account, its checks and its limits are in `../AUDIT.md`.
 
-## Not done
+## Hungarian recordings and other sources
 
-- **Hungarian recordings and the cross-source comparison.** The mosquiTUNER metadata table has no wingbeat frequency. Both analyses need the audio files, which have not been downloaded. The earlier audit of the metadata found most Hungarian clips within a band of about 4 °C.
+Done later the same day, not as an exploratory look but as a test with its own plan, fixed before any audio was decoded. It decided nothing about temperature correction: the recordings are too few and too scattered. See `../hungarian/PLAN.md` and `../hungarian/RESULTS.md`.
 
 ## Figure 1
 

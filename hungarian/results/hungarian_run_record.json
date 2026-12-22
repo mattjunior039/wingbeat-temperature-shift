@@ -1,0 +1,24 @@
+{
+  "commit": "a66dc2d204b2aae903915da5366691bc8564cf8f",
+  "plan_committed_at": "2026-12-21T21:17:41-08:00",
+  "run_started_utc": "2026-12-22T05:18:25+00:00",
+  "run_ended_utc": "2026-12-22T05:19:19+00:00",
+  "scripts_sha256": {
+    "f0.py": "77c6ed19f480528b140d4cbe6c8b2488bd54a9dd3b485fb75a660166562f92bb",
+    "extract_f0.py": "af5a0e701abc4a4c6b1ca3837dc56254fa7a904b5ec560032b533b9e5731afef",
+    "run_test.py": "5a266fc1ac8ccf5c90a2d4cca8e7fa3558a2ba8ce0fb598016c1e370c7272c3c"
+  },
+  "archive": {
+    "zenodo_record": "10.5281/zenodo.24118590",
+    "file": "Dataset.zip",
+    "bytes": 7690222527,
+    "md5_stated_by_zenodo": "ce1ee9517978aafe39b7228f57406f4f",
+    "read_from": "partial copy with the byte range of the 4,405 AUGUSTIN members (1502059700 to 1721458977) and the table of contents; CRC-32 of every member checked on reading"
+  },
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1"
+  }
+}

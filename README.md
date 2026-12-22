@@ -13,6 +13,7 @@ Optical insect sensors identify species from wingbeat frequency, and wingbeat fr
 - **21 December 2026:** arm 1 confirmatory run, once, at the frozen commit. The cost of a temperature change is confirmed on all four streams (H1). The label-free class-specific correction is not confirmed (H2: two of four streams), nor change tracking (H3: both documented changes flagged, plus three others where two were allowed), nor parity with a learner that sees every label (H4: none of four). See [arm1/RESULTS.md](arm1/RESULTS.md).
 - **21 December 2026:** exploratory analyses from the plan, and two figures. The label-free temperature state does follow the public temperature levels (correlation 0.62 to 0.89 in five of six streams), but its largest moves mark blocks of a single class. See [exploratory/EXPLORATORY.md](exploratory/EXPLORATORY.md).
 - **21 December 2026:** audit of both arms. No test label or test reading leaks into any score. One procedure was defective: the species-specific rule of arm 2. With a likelihood-based classifier, species-specific slopes beat the common slope by 0.20 on the same data; this is exploratory. See [AUDIT.md](AUDIT.md).
+- **21 December 2026:** the Hungarian recordings, a test on data no analysis had touched, with plan and scripts committed before any audio was decoded. Every reading of "does a correction help" and of "do species-specific slopes beat a common slope" is inconclusive, and "the species' slopes differ" is not supported. The recordings are too few and too scattered to test species-specific correction, so the audit's finding stays exploratory. Pooled, frequency rises by 1.75% per °C, in line with the published general equation. See [hungarian/RESULTS.md](hungarian/RESULTS.md).
 
 ## Two arms
 
@@ -21,7 +22,7 @@ Optical insect sensors identify species from wingbeat frequency, and wingbeat fr
 
 ## Data
 
-No data are stored in this repository. The plan lists every source, how it was obtained, and exactly what had been looked at before the plan was fixed.
+No raw data are stored in this repository. The one derived table is in `hungarian/results/`: the wingbeat frequencies estimated here from mosquiTUNER clips, beside the metadata columns of those clips (mosquiTUNER, CC BY 4.0). The plan lists every source, how it was obtained, and exactly what had been looked at before the plan was fixed.
 
 ## Changes to the plan
 
@@ -49,3 +50,12 @@ python arm1/run_arm1.py --stream gradual_balanced --data DATA --out out --frozen
 | insects_gradual_imbalanced.csv | 143,323 | `e380c13dbd927b2687e27031cc657b04fb1428a6d1ba77a2e1d84b75ace8c8dc` |
 
 The arm 1 script gives the same output files on a second run; the audit checked this on gradual_balanced.
+
+The Hungarian test (`hungarian/`) needs the mosquiTUNER archive `Dataset.zip` (7,690,222,527 bytes, MD5 `ce1ee9517978aafe39b7228f57406f4f`) and its metadata table from the Zenodo record named in the plan:
+
+```
+python hungarian/extract_f0.py --zip Dataset.zip --metadata metadata_mosquito_sound_dataset.csv --set hungarian --out clips.csv
+python hungarian/run_test.py --clips clips.csv --out out
+```
+
+The frequencies this gave are stored in `hungarian/results/hungarian_clips.csv`, so the second command can be run without the archive.

@@ -91,6 +91,5 @@ Arm 1 also corrects a reading once per class and keeps the class whose own proba
 
 ## What is not done
 
-- The Hungarian recordings and the cross-source comparison, which need audio files.
-- A confirmatory test of species-specific correction with a likelihood-based classifier, on data not yet looked at.
+- A confirmatory test of species-specific correction with a likelihood-based classifier, on data not yet looked at. The Hungarian recordings were tried for this later the same day, with a plan fixed before any audio was decoded. They decided nothing: too few individuals, too scattered, too narrow a temperature range (`hungarian/RESULTS.md`). The test needs another dataset.
 - The write-up.
