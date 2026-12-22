@@ -1,0 +1,5 @@
+stream,name_in_paper,paper_instances,paper_no_change,paper_majority,paper_arf,readings_here,reference_unshared,reference_all,sizes_agree
+incremental_abrupt_balanced,Inc-abrupt-reoc (bal.),79986,42.39,16.65,74.95,79986,0.7899436329029553,0.7557068139357366,True
+incremental_reoccurring_balanced,Inc-reoc (bal.),79986,40.46,16.66,77.13,79986,0.7673643759842298,0.7840530498327948,True
+gradual_balanced,Inc-gradual (bal.),24150,38.43,15.76,77.92,24150,0.7362222969426008,0.7316009093751482,True
+gradual_imbalanced,Inc-gradual (imbal.),143323,30.16,29.52,79.35,143323,0.6278361487520183,0.621688103634241,True

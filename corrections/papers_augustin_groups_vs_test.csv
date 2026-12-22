@@ -1,0 +1,8 @@
+group,individuals,paper_n_table5,frequency_at_25,paper_mean_hz,hz_here_minus_paper,percent_diff,paper_sd_percent,slope,slope_ci_low,slope_ci_high,paper_slope_table5,paper_slope_inside_interval,general_equation_slope,above_highest_cluster_mean
+Aedes albopictus F,71,75,504.37,517,-12.6,-2.4,12.0,8.35,3.74,14.96,12,True,9.59,False
+Aedes albopictus M,25,28,674.58,687,-12.4,-1.8,16.4,4.0,-13.06,35.58,11,True,8.69,True
+Aedes koreicus F,42,46,353.81,353,0.8,0.2,9.9,0.07,-12.85,9.37,4,True,8.65,False
+Aedes vexans F,21,23,354.21,345,9.2,2.7,13.3,7.96,0.43,35.46,9,True,8.65,False
+Culex pipiens F,100,112,335.88,324,11.9,3.7,11.1,10.59,3.76,19.02,11,True,8.43,False
+Culex pipiens M,67,74,584.0,578,6.0,1.0,13.3,14.91,-3.14,37.13,9,True,9.43,True
+Ochlerotatus geniculatus F,25,25,348.36,358,-9.6,-2.7,10.1,11.88,-9.68,44.41,10,True,8.58,False

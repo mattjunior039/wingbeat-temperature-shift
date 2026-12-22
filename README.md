@@ -53,7 +53,7 @@ Scores are balanced accuracy: the share identified correctly, averaged over clas
 
 ## Where to find what
 
-All steps but the last were made on 21 December 2026, in this order. The last was committed on 22 December 2026.
+All steps but the last two were made on 21 December 2026, in this order. The last two were committed on 22 December 2026.
 
 | Step | Result | Write-up |
 | --- | --- | --- |
@@ -66,6 +66,7 @@ All steps but the last were made on 21 December 2026, in this order. The last wa
 | Hungarian recordings, with plan and scripts committed before any audio was decoded | F1 and F2 are inconclusive in both designs, and F3 is not supported. The recordings are too few and too scattered to test group-specific correction. Pooled, frequency rises by about 2% per °C, in line with the published general equation. | [hungarian/PLAN.md](hungarian/PLAN.md), [hungarian/RESULTS.md](hungarian/RESULTS.md) |
 | Second audit, of the Hungarian test and of the matched control of arm 1 | No leakage and no change to any verdict. Two flaws in the design of the Hungarian test: intervals biased low in one design, a bias against correction in the other. The frequency estimate was confirmed against a second estimator. | [AUDIT_2.md](AUDIT_2.md) |
 | Correction, after the paper that describes WBFInsects was read in full | The five labels of that file are classes: three mosquito species, two of them split by sex. The plan and the write-ups above call them species. No analysis, number or verdict changes. Figure 1 was relabelled. | [CHANGES.md](CHANGES.md), [corrections/wbfinsects_classes.ipynb](corrections/wbfinsects_classes.ipynb) |
+| Checks against four source papers, after they were read in full | The stream files and the recordings match what the papers describe, with the few differences listed in the log. The general equation is used as printed. For two of the five classes of arm 2 it is applied well above the frequencies it was fitted on. No analysis, number or verdict changes. | [CHANGES.md](CHANGES.md), [corrections/checks_against_papers.ipynb](corrections/checks_against_papers.ipynb) |
 
 The folders hold the scripts, tables and notebooks behind each write-up. The three figures are in `figures/`. The plan and the write-ups of 21 December keep the word species for the five labels of WBFInsects; read it there as class.
 
@@ -73,7 +74,7 @@ The folders hold the scripts, tables and notebooks behind each write-up. The thr
 
 The plan is not filed with a registry. The commit history is the record of what was decided and when, and any change made after the first commit of `ANALYSIS_PLAN.md` is logged in [CHANGES.md](CHANGES.md).
 
-This repository was assembled on 21 December 2026 from an earlier private one. Commit author fields and tool-specific text in the notebooks changed on the way; plans, scripts, results, commit messages and dates did not. Commit hashes therefore differ from those cited in the documents, and the commits that hold the plans, scripts and results were pushed here together. Commits made after that push are corrections. [CHANGES.md](CHANGES.md) describes each of them, lists each earlier commit's cited and present hash, and says what the dates mean.
+This repository was assembled on 21 December 2026 from an earlier private one. Commit author fields and tool-specific text in the notebooks changed on the way; plans, scripts, results, commit messages and dates did not. Commit hashes therefore differ from those cited in the documents, and the commits that hold the plans, scripts and results were pushed here together. Commits made after that push are corrections and checks against the source papers. [CHANGES.md](CHANGES.md) describes each of them, lists each earlier commit's cited and present hash, and says what the dates mean.
 
 ## Data
 

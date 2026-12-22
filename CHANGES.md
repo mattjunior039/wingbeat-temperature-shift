@@ -138,3 +138,28 @@ The plan is left as it was committed. No result depends on the wording: every an
 **What the paper reports for this file.** Random forests were trained on 100 readings from each side of 25 °C, in ten repetitions. Always using the model of the right side gave 77.8% accuracy, one model trained on both sides 66.0%, and the paper's label-free choice between the two models 75.7%. These are plain accuracies in a file where one label holds 59% of the readings, so they cannot be set beside the balanced accuracies of arm 2. The paper does not train on one side of 25 °C and test on the other, and it tests no correction of the frequency. Its authors note that their statistic is sensitive to changes in the class proportions, which is the confound that the exploratory analysis of arm 1 met.
 
 The code and its output are in `corrections/wbfinsects_classes.ipynb`. Its two cells ran shortly before midnight on 21 December, Pacific time, and were committed on 22 December.
+
+### Checks against four source papers, read in full
+
+Four papers behind the data and the general equation were read in full on 22 December 2026, and numbers printed in them were set beside the code and the result files here. No planned analysis was run again, and no analysis, number or verdict changes. The code and its output are in `corrections/checks_against_papers.ipynb`, with six tables beside it (`corrections/papers_*.csv`).
+
+**The general equation ([Saha et al. 2024](https://doi.org/10.3390/insects15050342)).** `arm2/run_arm2.py` and `hungarian/run_test.py` use the coefficients printed with the paper's Equation 3. They move frequencies to 25 °C; the paper uses 20 °C. Two things in the paper limit how the "general" correction should be read.
+
+- The equation was fitted to the slopes of five clusters of insects whose mean frequencies run from 50.5 to 525.6 Hz. The slope it gives is largest at 516 Hz (9.6 Hz per °C) and falls above that, to 7.6 Hz per °C at 750 Hz. Labels 2 and 4 of WBFInsects sit at 761 and 749 Hz, so for them the equation is used well above the frequencies it was fitted on. Label 5 (575 Hz) and two groups of the Hungarian test (584 and 675 Hz) are above the highest cluster mean as well.
+- The paper's Table 2 lists model slopes that are 6.6% to 10.7% lower than the printed equation gives at the same frequencies (8.51 against 9.11 Hz per °C at 400 Hz). The printed equation matches the cluster slopes of the paper's Table 1 to within 0.3 Hz per °C. This study used the printed equation throughout.
+
+**The Hungarian recordings ([Augustin et al. 2026](https://doi.org/10.1371/journal.pone.0343060)).**
+
+- The paper counts 475 mosquitoes and 4,261 sounds of 15 species. The Hungarian source of the archive holds 4,405 clips and 474 individuals of the same 15 species. For 12 species the two agree exactly. The archive has 145 more clips of *Aedes albopictus* and 5 more of *Ochlerotatus annulipes*: these are its 150 clips with no individual and no temperature, and none of them is in the test. It has 6 fewer clips and one individual fewer of *Culex pipiens*.
+- The frequencies estimated here agree with the paper's own. The seven groups of the test have a fitted frequency at 25 °C of 336 to 675 Hz, and the paper's Table 3 gives means of 324 to 687 Hz for them. No group differs by more than 12.6 Hz or by more than 3.7%.
+- The paper's Table 5 gives slopes of 4 to 12 Hz per °C for those seven groups. Each lies inside the interval found here, where the slopes ran from 0.1 to 14.9 Hz per °C.
+- The paper finds that species differ in their response to temperature. Its test is a mixed model on single sounds, fitted for each sex, with a random slope per species (likelihood-ratio test, P < 0.001 for females and P = 0.008 for males). The model has random effects for individual, origin and species and no term for the recording date. F3 here tested seven groups with one frequency per mosquito and treated each recording date as a cluster.
+
+**The INSECTS streams ([Souza et al. 2020](https://arxiv.org/abs/2005.00113), version 2).**
+
+- Seven stream files were checked: the six used here and `abrupt_imbalanced`. Each has the number of rows given in the paper's Table 2.
+- The paper's No-Change baseline predicts the label of the reading before. In six of the seven files, the share of readings whose label repeats the one before equals that baseline's accuracy in the paper's Table 5 to within 0.04 percentage points. In `gradual_balanced` the share is 36.6% and the paper reports 38.4%. The reason for that gap is not known.
+- On the three balanced confirmatory streams the paper reports 38% to 42% for that baseline. Labels in random order would give 16.7%.
+- The paper reports 75% to 79% accuracy for Adaptive Random Forest on the four confirmatory streams, over all readings. The reference learner here scored 0.63 to 0.79 in balanced accuracy on the later readings. The two measures differ, so the numbers are not compared further.
+
+**The secondary classifier ([Chen et al. 2014](https://doi.org/10.1007/s10905-014-9454-4), read in the authors' manuscript).** The plan takes k = 8 for the nearest-neighbour run from this paper. The paper chose that value by validation, for a nearest-neighbour density estimate inside a Bayesian classifier, on recordings made at 20.5 to 22 °C.
