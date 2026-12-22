@@ -1,0 +1,12 @@
+data,contrast,difference,ci_low,ci_high
+"WBFInsects (arm 2), test side",table2 minus printed,-0.0099,-0.0168,-0.0029
+"WBFInsects (arm 2), test side",printed minus none,0.1471,0.1394,0.1544
+"WBFInsects (arm 2), test side",table2 minus none,0.1372,0.1301,0.144
+"WBFInsects (arm 2), test side",common minus printed,0.0523,0.0442,0.06
+"WBFInsects (arm 2), test side",common minus table2,0.0622,0.0541,0.0699
+"Hungarian, design A",table2 minus printed,0.0214,-0.0309,0.0725
+"Hungarian, design A",printed minus none,0.0456,-0.1267,0.1451
+"Hungarian, design A",table2 minus none,0.067,-0.1156,0.1431
+"Hungarian, design B",table2 minus printed,-0.0081,-0.0249,0.0044
+"Hungarian, design B",printed minus none,-0.0126,-0.0676,0.0318
+"Hungarian, design B",table2 minus none,-0.0207,-0.0757,0.0203

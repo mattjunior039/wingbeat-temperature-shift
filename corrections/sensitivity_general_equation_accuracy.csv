@@ -1,0 +1,15 @@
+data,correction,part,balanced_accuracy,ci_low,ci_high,mosquitoes
+WBFInsects (arm 2),none,control,0.5209,0.5035,0.5382,
+WBFInsects (arm 2),none,test,0.2697,0.2646,0.2747,
+WBFInsects (arm 2),general_printed,control,0.671,0.6524,0.6896,
+WBFInsects (arm 2),general_printed,test,0.4167,0.4109,0.4226,
+WBFInsects (arm 2),general_table2,control,0.6705,0.6521,0.6893,
+WBFInsects (arm 2),general_table2,test,0.4068,0.4018,0.4122,
+WBFInsects (arm 2),common,control,0.6703,0.6518,0.6888,
+WBFInsects (arm 2),common,test,0.469,0.4625,0.4751,
+"Hungarian, design A",none,test,0.4405,0.3066,0.5397,125.0
+"Hungarian, design A",general_printed,test,0.486,0.3129,0.5716,125.0
+"Hungarian, design A",general_table2,test,0.5075,0.3151,0.5765,125.0
+"Hungarian, design B",none,test,0.3844,0.3272,0.4425,351.0
+"Hungarian, design B",general_printed,test,0.3717,0.3222,0.4165,351.0
+"Hungarian, design B",general_table2,test,0.3636,0.3156,0.4064,351.0

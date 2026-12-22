@@ -163,3 +163,15 @@ Four papers behind the data and the general equation were read in full on 22 Dec
 - The paper reports 75% to 79% accuracy for Adaptive Random Forest on the four confirmatory streams, over all readings. The reference learner here scored 0.63 to 0.79 in balanced accuracy on the later readings. The two measures differ, so the numbers are not compared further.
 
 **The secondary classifier ([Chen et al. 2014](https://doi.org/10.1007/s10905-014-9454-4), read in the authors' manuscript).** The plan takes k = 8 for the nearest-neighbour run from this paper. The paper chose that value by validation, for a nearest-neighbour density estimate inside a Bayesian classifier, on recordings made at 20.5 to 22 °C.
+
+### Sensitivity check of the general equation (exploratory)
+
+The check above found that the paper's Table 2 lists lower model slopes than its printed equation gives. This check asks whether the choice of coefficients matters. It was made on 22 December 2026, after every result was known, so it is exploratory.
+
+- **Which coefficients.** A quadratic through the origin fitted to the six model slopes of Table 2 has a = −3.012e-5 and b = 0.03333. The printed values are −3.605e-5 and 0.0372. A least-squares refit of the five cluster slopes in the paper's Table 1 gives −3.598e-5 and 0.03717, so the printed equation is the one that follows from the paper's own cluster slopes.
+- **How it was run.** The frozen scripts were imported unchanged. Split, classifier, scoring and resampling are theirs, with their seeds, and only the general equation was swapped. The run reproduces every committed score of the uncorrected classifier, the printed general equation and the common slope: 18 values in arm 2 and 12 in the Hungarian test.
+- **Arm 2.** On the test side the general correction scores 0.407 (0.402 to 0.412) with the Table 2 coefficients and 0.417 (0.411 to 0.423) with the printed ones. The difference is −0.010 (−0.017 to −0.003). Both are below the common slope (0.469) and well above no correction (0.270).
+- **Hungarian recordings.** The Table 2 coefficients change the score of the general correction by +0.0214 (−0.0309 to +0.0725) in design A and by −0.0081 (−0.0249 to +0.0044) in design B.
+- **What it means.** The choice of coefficients moves the general correction by 0.01 in arm 2 and by amounts that cannot be told from zero in the Hungarian recordings. No decision rule involves the general equation, so no verdict could change.
+
+The code and its output are in `corrections/sensitivity_general_equation.ipynb`, with three tables beside it (`corrections/sensitivity_general_equation_*.csv`).
