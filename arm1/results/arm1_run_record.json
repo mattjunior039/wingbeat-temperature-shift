@@ -1,0 +1,34 @@
+{
+  "frozen_commit": "8e9b01691c7fe309eb821c5108915bcd14a60cd9",
+  "script_sha256": "bb7d635203e41fefe6becf8328f8cf3005cb1461bb1e563ca21745164247e6af",
+  "completed": [
+    "incremental_abrupt_balanced",
+    "incremental_reoccurring_balanced",
+    "gradual_balanced",
+    "gradual_imbalanced"
+  ],
+  "failed": {},
+  "decisions": {
+    "incremental_abrupt_balanced": {
+      "H1": true,
+      "H2": true,
+      "H3": false,
+      "H4": false
+    },
+    "incremental_reoccurring_balanced": {
+      "H1": true,
+      "H2": true,
+      "H4": false
+    },
+    "gradual_balanced": {
+      "H1": true,
+      "H2": false,
+      "H4": false
+    },
+    "gradual_imbalanced": {
+      "H1": true,
+      "H2": false,
+      "H4": false
+    }
+  }
+}

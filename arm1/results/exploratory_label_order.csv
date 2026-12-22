@@ -1,0 +1,7 @@
+stream,next_label_same,expected_if_shuffled_in_windows,previous_label_baseline,adaptive_reference,unshared_albopictus_M,their_positions_5_50_95pct,windows_holding_them,max_share_of_one_class_in_a_test_window
+abrupt_balanced,0.2898,0.27,0.3101,0.7664,1194,"[12924, 27392, 52498]",23,1.0
+incremental_balanced,0.1608,0.1669,0.1593,0.6346,1700,"[11956, 16804, 56436]",19,0.222
+incremental_abrupt_balanced,0.4238,0.3947,0.4652,0.7899,2640,"[25704, 52913, 79850]",6,1.0
+incremental_reoccurring_balanced,0.4045,0.3778,0.4126,0.7674,2640,"[25707, 33848, 79850]",17,1.0
+gradual_balanced,0.3659,0.3457,0.2862,0.7362,1991,"[3783, 8963, 11599]",10,1.0
+gradual_imbalanced,0.3016,0.3025,0.2376,0.6278,1559,"[15328, 25791, 36738]",24,0.553

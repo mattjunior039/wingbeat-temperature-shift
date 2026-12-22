@@ -1,0 +1,111 @@
+{
+  "stream": "incremental_abrupt_balanced",
+  "file_sha256": "c1cd19d429844349009311fa372ee700d5bf0e21545fb61d0d3fba724123188b",
+  "frozen_commit": "8e9b01691c7fe309eb821c5108915bcd14a60cd9",
+  "role": "confirmatory",
+  "readings": 79986,
+  "dropped_non_finite": 0,
+  "training_window": 7998,
+  "train": 5598,
+  "control": 2400,
+  "control_unshared": 1950,
+  "test": 71988,
+  "test_unshared": 50555,
+  "train_class_counts": {
+    "Ae. aegypti F": 880,
+    "Ae. aegypti M": 1563,
+    "Ae. albopictus F": 501,
+    "Ae. albopictus M": 53,
+    "Cx. quinquefasciatus F": 563,
+    "Cx. quinquefasciatus M": 2038
+  },
+  "classes_scored_in_control": {
+    "unshared": [
+      "Ae. aegypti F",
+      "Ae. aegypti M",
+      "Ae. albopictus F",
+      "Cx. quinquefasciatus F",
+      "Cx. quinquefasciatus M"
+    ],
+    "all": [
+      "Ae. aegypti F",
+      "Ae. aegypti M",
+      "Ae. albopictus F",
+      "Cx. quinquefasciatus F",
+      "Cx. quinquefasciatus M"
+    ]
+  },
+  "windows": 79,
+  "windows_held_at_zero": 7,
+  "bootstrap_blocks": 72,
+  "windows_not_converged": {
+    "common": 0,
+    "class_specific": 0
+  },
+  "settings": {
+    "seed": 20261221,
+    "window": 1000,
+    "trees": 500,
+    "class_weight": null,
+    "anchor_trees": 300,
+    "k_nn": 8,
+    "mix": 0.9,
+    "lambda": 400.0,
+    "flag_span": 2,
+    "flag_threshold": 0.1,
+    "match_within": 1000,
+    "n_boot": 2000,
+    "n_shuffle": 1000,
+    "min_effect": 0.05,
+    "min_class_n": 30,
+    "beta": [
+      1.0224349686869203,
+      1.4667596958010929,
+      1.1584055165082885,
+      1.0547585809092266,
+      0.5036655193777477,
+      0.7939757187167245
+    ]
+  },
+  "change_detection": {
+    "flags": [
+      [
+        21500.0,
+        0.192
+      ],
+      [
+        26500.0,
+        -0.396
+      ],
+      [
+        49500.0,
+        0.21999999999999997
+      ],
+      [
+        53500.0,
+        -0.384
+      ],
+      [
+        75500.0,
+        0.23999999999999994
+      ]
+    ],
+    "documented_change_points": [
+      26568,
+      53364
+    ],
+    "matched": 2,
+    "other_flags": 3,
+    "rule_met": false,
+    "shuffled_windows_share_meeting_rule": 0.0,
+    "shuffled_windows_mean_matched": 1.04,
+    "shuffled_windows_mean_flags": 19.644
+  },
+  "decisions": {
+    "H1": true,
+    "H2": true,
+    "H3": false,
+    "H4": false
+  },
+  "seconds": 147.6
+}

@@ -1,0 +1,88 @@
+{
+  "stream": "gradual_imbalanced",
+  "file_sha256": "e380c13dbd927b2687e27031cc657b04fb1428a6d1ba77a2e1d84b75ace8c8dc",
+  "frozen_commit": "8e9b01691c7fe309eb821c5108915bcd14a60cd9",
+  "role": "confirmatory",
+  "readings": 143323,
+  "dropped_non_finite": 0,
+  "training_window": 14332,
+  "train": 10032,
+  "control": 4300,
+  "control_unshared": 4251,
+  "test": 128991,
+  "test_unshared": 108088,
+  "train_class_counts": {
+    "Ae. aegypti F": 1480,
+    "Ae. aegypti M": 4756,
+    "Ae. albopictus F": 18,
+    "Ae. albopictus M": 777,
+    "Cx. quinquefasciatus F": 1635,
+    "Cx. quinquefasciatus M": 1366
+  },
+  "classes_scored_in_control": {
+    "unshared": [
+      "Ae. aegypti F",
+      "Ae. aegypti M",
+      "Ae. albopictus M",
+      "Cx. quinquefasciatus F",
+      "Cx. quinquefasciatus M"
+    ],
+    "all": [
+      "Ae. aegypti F",
+      "Ae. aegypti M",
+      "Ae. albopictus M",
+      "Cx. quinquefasciatus F",
+      "Cx. quinquefasciatus M"
+    ]
+  },
+  "windows": 143,
+  "windows_held_at_zero": 14,
+  "bootstrap_blocks": 129,
+  "windows_not_converged": {
+    "common": 0,
+    "class_specific": 0
+  },
+  "settings": {
+    "seed": 20261221,
+    "window": 1000,
+    "trees": 500,
+    "class_weight": null,
+    "anchor_trees": 300,
+    "k_nn": 8,
+    "mix": 0.9,
+    "lambda": 400.0,
+    "flag_span": 2,
+    "flag_threshold": 0.1,
+    "match_within": 1000,
+    "n_boot": 2000,
+    "n_shuffle": 1000,
+    "min_effect": 0.05,
+    "min_class_n": 30,
+    "beta": [
+      1.0224349686869203,
+      1.4667596958010929,
+      1.1584055165082885,
+      1.0547585809092266,
+      0.5036655193777477,
+      0.7939757187167245
+    ]
+  },
+  "change_detection": {
+    "flags": [],
+    "documented_change_points": [
+      58159
+    ],
+    "matched": 0,
+    "other_flags": 0,
+    "rule_met": false,
+    "shuffled_windows_share_meeting_rule": 0.016,
+    "shuffled_windows_mean_matched": 0.046,
+    "shuffled_windows_mean_flags": 3.289
+  },
+  "decisions": {
+    "H1": true,
+    "H2": false,
+    "H4": false
+  },
+  "seconds": 314.3
+}
