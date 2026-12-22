@@ -74,3 +74,32 @@ The run itself followed `hungarian/PLAN.md` without change. Four descriptive tab
 
 One thing differs from the plan's last paragraph. The sample from the other sources was read from two further byte ranges of the archive, fetched from Zenodo into the partial copy, and not from the full download, which was still running. Each file's CRC-32 was checked on reading, as for the Hungarian clips.
 
+### How this repository was assembled; commit hashes differ from those cited in the documents
+
+This repository was assembled on 21 December 2026 from an earlier private repository, in which the work was done. In every commit:
+
+- the author and committer fields were set to the repository owner's GitHub identity;
+- in the notebooks, an export notice and tool-specific cell tags were removed, and the folders of the machine that ran the code were replaced by placeholders (`<repo>`, `<workdir>`, `<plugin>`);
+- nothing else changed. Plans, scripts, write-ups, tables, figures and run records are identical byte for byte, and every commit keeps its message and its dates.
+
+A commit's hash covers its author fields and its files, so the hashes differ from those cited in the documents, which were written before this. The table gives the present hash of each commit.
+
+All commits were pushed to this repository together, later than the dates they carry. The dates are those recorded when each commit was made. GitHub's log of when each step was first pushed belongs to the earlier repository, which is kept privately.
+
+| Committed (Pacific time) | Hash cited in the documents | Present hash | Commit |
+| --- | --- | --- | --- |
+| 17:57 | `d7d63b5` | `16ea6be` | Fix the analysis plan before any classifier is trained |
+| 18:04 | `8650c20` | `81b0fe4` | Development stage 1: leakage audit, baseline, calibration, first label-free estimators |
+| 18:12 | `6b684b7` | `bbb3e40` | Arm 2: analysis script and open choices, before the real file is run |
+| 18:14 | `a3e68e3` | `33b4c34` | Arm 2 result: cost supported (H5), species-specific recovery not supported (H6) |
+| 18:42 | `8e9b016` | `5a0bc88` | Arm 1: pipeline script, development stage 2 and logged changes, before any confirmatory … |
+| 18:42 | `740c59b` | `87766ad` | Record the frozen commit of the arm 1 pipeline |
+| 18:43 | `525985f` | `74ecead` | FROZEN.md: the commit hash is the reference (no tag on GitHub) |
+| 18:44 | `8f916b8` | `39c106c` | Notes: state the gain of one refinement round exactly |
+| 19:29 | `41638f1` | `e14458f` | Arm 1 result: H1 supported; H2, H3 and H4 not supported (one run at frozen commit 8e9b016) |
+| 19:52 | `f13d1a0` | `46bbfed` | Exploratory analyses from the plan, and two figures |
+| 20:12 | `cd41822` | `7ba9ce6` | Audit: no leakage into test scores; arm 2's species-specific rule found defective; … |
+| 21:17 | `a66dc2d` | `fc08a7f` | Hungarian recordings: plan, frequency estimator, extraction and test scripts, fixed before … |
+| 21:51 | `b8bacae` | `19bd2e8` | Hungarian recordings, result: F1 and F2 inconclusive in both designs, F3 not supported (one … |
+| 22:21 | `a5ffab5` | `341a53b` | Second audit: the Hungarian test in full, the matched control of arm 1, the frozen code. No … |
+| 22:31 | `0924f79` | `ad64b48` | Figure 2 redrawn: flag key and track names moved out of the plot area so that no dashed line … |
