@@ -37,12 +37,16 @@ Reported without a rule: common minus none 0.199 (0.192 to 0.207); general minus
 
 - Moving a classifier across 25 °C costs 25 points of balanced accuracy.
 - Any temperature correction recovers a large part of that. One common slope recovers 20 points, and a published general equation with nothing fitted recovers 15.
-- Species-specific slopes did not beat one common slope. They were 2.6 points worse, so H6 is not supported, even though the fitted slopes differ nearly fourfold between species.
-- No correction closes the gap. The best corrected test score (0.469) stays well below the corrected control (0.670).
+- By the rule fixed in the plan, species-specific slopes did not beat one common slope. They were 2.6 points worse, so H6 is not supported. The audit below shows that this rule was defective.
+- The corrected controls in the table are too high (see the audit below), so they do not show how far a corrected classifier falls short.
 
-## Not part of the plan (exploratory thought, untested)
+## Audit after the run (exploratory)
 
-The species-specific rule scores lower than the common slope even on the control readings (0.478 against 0.670). That points at the decision rule, which lets every species hypothesis pull a reading toward itself, and not only at carrying slopes beyond the temperatures they were fitted on.
+The full account is in `../AUDIT.md`.
+
+- **The species-specific rule was defective.** WBFInsects has 106 frequency values and 154 temperatures. After a species-specific correction every training value occurs for one species only, so the forest memorises the label, and one hypothesis per species cannot choose between hypotheses. H6 stays "not supported" as planned, but that outcome reflects the rule.
+- **With a smooth density per species the picture reverses.** Same split and slopes: 0.466 with the common slope and 0.666 with species slopes, a difference of +0.2000 (+0.1925 to +0.2078). This was found after the planned result was known and needs a test on new data.
+- **The corrected controls above are too high.** 96.4% of control readings have an exact twin in the training part, and a corrected value carries the frequency and temperature pair. With the density classifier the common-slope control is 0.553, not 0.670. H5 and all test scores are not affected.
 
 ## Limits
 

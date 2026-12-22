@@ -75,7 +75,7 @@ WBFInsects readings recorded between 22 and 25 °C serve as a single-temperature
 | -7.5 | 0.177 | 0.261 | 0.285 | 0.445 |
 | -5 | 0.213 | 0.346 | 0.379 | 0.458 |
 | -2.5 | 0.380 | 0.429 | 0.483 | 0.521 |
-| +0 | 0.539 | 0.539 | 0.539 | 0.539 |
+| 0 | 0.539 | 0.539 | 0.539 | 0.539 |
 | +2.5 | 0.437 | 0.491 | 0.453 | 0.529 |
 | +5 | 0.345 | 0.449 | 0.417 | 0.504 |
 | +7.5 | 0.348 | 0.428 | 0.360 | 0.451 |
@@ -91,6 +91,10 @@ WBFInsects readings recorded between 22 and 25 °C serve as a single-temperature
 
 Done within arm 2: the general equation of Saha 2024 raised balanced accuracy on WBFInsects from 0.270 to 0.417, against 0.469 for the fitted common slope. The other files with temperature give levels, not degrees, so the equation cannot be applied to them.
 
+## 6. The species-specific rule of arm 2
+
+Re-examined in the audit, which found the planned rule defective. With a smooth density per species, species slopes score 0.666 on the test side against 0.466 for the common slope. The account, its checks and its limits are in `../AUDIT.md`.
+
 ## Not done
 
 - **Hungarian recordings and the cross-source comparison.** The mosquiTUNER metadata table has no wingbeat frequency. Both analyses need the audio files, which have not been downloaded. The earlier audit of the metadata found most Hungarian clips within a band of about 4 °C.
@@ -99,4 +103,4 @@ Done within arm 2: the general equation of Saha 2024 raised balanced accuracy on
 
 ![Balanced accuracy with and without a thermometer](../figures/fig1_cost_and_recovery.png)
 
-Figure 1. Balanced accuracy with 95% bootstrap intervals. a, WBFInsects: a frequency-only classifier trained below 25 °C and tested on 50,700 readings at 25 °C and above, with each correction; the control is held-out readings from below 25 °C. b, the four confirmatory INSECTS streams: a frozen classifier trained on the first 10%, scored on later readings that occur in neither development stream, with no correction and with the two label-free corrections; the adaptive learner is tested and then trained on every label. Dotted lines mark guessing.
+Figure 1. Balanced accuracy with 95% bootstrap intervals. a, WBFInsects: a frequency-only classifier trained below 25 °C and tested on 50,700 readings at 25 °C and above, with each correction; the control is held-out readings from below 25 °C. Filled marks are the planned run. The open diamond is exploratory: species slopes with a smooth density per species in place of the forest and the plan's rule, made after the audit found that rule defective (`../AUDIT.md`). b, the four confirmatory INSECTS streams: a frozen classifier trained on the first 10%, scored on later readings that occur in neither development stream, with no correction and with the two label-free corrections; the adaptive learner is tested and then trained on every label. Dotted lines mark guessing.

@@ -1,0 +1,5 @@
+stream,test_rows_equal_to_a_training_row,same_26_energy_values,same_7_peak_values,share_of_test_labels_changed,outputs_that_changed,which,seconds
+incremental_abrupt_balanced,0,0,0,0.832,0,,109
+incremental_reoccurring_balanced,0,0,0,0.83,0,,115
+gradual_balanced,0,0,0,0.832,0,,20
+gradual_imbalanced,0,0,0,0.78,0,,187

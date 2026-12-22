@@ -108,6 +108,7 @@ Readings of each class in the training part (70% of the first 10% of the stream)
 ## What limits it
 
 - **Classes are missing from some training windows.** In gradual_balanced the training part has no female *Aedes albopictus*, 21 male *Ae. albopictus* and 10 male *Culex quinquefasciatus*. These three classes have a recall of 0.016 or less with or without correction. In the two incremental streams male *Ae. albopictus* has 53 and 55 training readings and a recall of 0.000. A frequency correction cannot supply a class the classifier never learned. H2 and H4 are scored on all six classes, so this loss is inside them. H1 is scored on like-for-like classes.
+- **H2 is a verdict on one decision rule.** The class-specific correction corrects a reading once per class and keeps the class whose own probability is highest. The audit found that a rule of this form failed badly in arm 2 (`../AUDIT.md`). Here the forest is trained on uncorrected readings, so that failure does not occur, but the rule still compares probabilities across differently corrected inputs.
 - **The four streams are not four independent tests.** Two thirds of each incremental stream occurs in the other, and all of gradual_balanced lies inside gradual_imbalanced.
 - **The intervals are too narrow.** Readings from one insect cannot be grouped.
 - **Same recording campaign.** The confirmatory streams test other temperature patterns, not new insects.
